@@ -26,24 +26,35 @@ CLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 
 # value text in boards.py -> the MPN / comment JLC should match
 MPN = {
-    "74AHCT125": "74AHCT125D", "MAX3485": "MAX3485ESA+ (or SP3485EN-L/TR)", "SM712": "SM712-02HTG",
+    "74AHCT125": "74AHCT125D", "MAX3485": "SP3485EN-L/TR", "SM712": "SM712-02HTG",
     "D_SMA": "SS34", "D_SMB": "SMBJ33A", "FUSE": "1812L075/33MR",
 }
 THT = {"ESP32_DEVKITC_38", "TSR1", "CPOL8", "CPOL6", "TB2", "TB3", "XH2", "XH3", "HDR2", "HDR3", "HDR4", "HDR5", "HDR8"}
 
 
 def comment(dev, value):
+    """ASCII only: JLC's BOM reader takes a UTF-8 file as GBK and garbles the ohm and micro signs."""
     if dev in MPN:
         return MPN[dev]
-    v = value.replace("uF", "µF").replace(" X7R", "")
     if dev == "R":
-        return f"{value.replace('R', 'Ω') if value.endswith('R') else value + 'Ω'} 1% 0805"
+        v = value[:-1] if value.endswith("R") else value
+        return f"{v}ohm 1% 0805"
     if dev in ("C", "C1206"):
+        v = value.replace("\u00b5F", "uF").replace(" X7R", "")
+        v = v.replace(" uF", "uF").replace(" nF", "nF").replace(" V", "V")
         pkg = "0805" if dev == "C" else "1206"
         return f"{v} X7R {pkg}" if "50" in v or "16" in v else f"{v} 50V X7R {pkg}"
     if dev == "LED":
         return "Green LED 0805"
     return value
+
+
+# JLC Basic parts (no setup fee) for the generic passives, keyed by the comment above. Check each matched part's
+# detail line on JLC's BOM page; a blank LCSC number means JLC matches by the comment.
+LCSC = {
+    "100ohm 1% 0805": "C17408", "1kohm 1% 0805": "C17513", "120ohm 1% 0805": "C17437",
+    "10kohm 1% 0805": "C17414", "330ohm 1% 0805": "C17630", "100nF 50V X7R 0805": "C49678",
+}
 
 
 def main(argv):
@@ -62,11 +73,11 @@ def main(argv):
         lib, fp = boards.DEVICES[dev]["fp"]
         key = (comment(dev, value), fp)
         groups.setdefault(key, []).append(ref)
-    with open(OUT / "BOM_JLC.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(OUT / "BOM_JLC.csv", "w", newline="", encoding="ascii") as fh:
         w = csv.writer(fh)
         w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
         for (c, fp), refs in sorted(groups.items(), key=lambda kv: kv[1][0]):
-            w.writerow([c, ",".join(sorted(refs, key=lambda r: (r.rstrip("0123456789"), int(r.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ") or 0)))), fp, ""])
+            w.writerow([c, ",".join(sorted(refs, key=lambda r: (r.rstrip("0123456789"), int(r.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ") or 0)))), fp, LCSC.get(c, "")])
     placed = {r for refs in groups.values() for r in refs}
     with open(OUT / "CPL_JLC.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
