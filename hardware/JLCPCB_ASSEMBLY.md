@@ -28,7 +28,15 @@ well.
 
 1. Go to [jlcpcb.com](https://jlcpcb.com/) → **Order now** and upload `SHADOW-ESP32-CARRIER-gerbers.zip`. Check that
    the size reads **120 × 100 mm** and **2 layers**.
-2. Keep the defaults: FR-4, 1.6 mm, HASL (lead-free if you like), any colour, quantity 5.
+2. Set the board options so **Economic** PCBA stays selectable. Economic only allows certain combinations, and a
+   different colour or finish greys it out:
+   - FR-4, 2 layers, **1.6 mm**, standard stack-up (no impedance control);
+   - colour **Green** (Black also works with HASL);
+   - **HASL** (lead-free or leaded) or ENIG;
+   - delivery **Single PCB**, not a V-cut panel; **no** gold fingers, castellated holes or edge plating;
+   - quantity 5 (Economic allows 2–50).
+   Blue and Purple need at least 5 boards and HASL. Red and White need leaded HASL. If Economic is still greyed out,
+   go back to Green, 1.6 mm, lead-free HASL, Single PCB.
 3. Turn on **PCB Assembly**:
    - **Top side**
    - **Economic** (standard) PCBA
