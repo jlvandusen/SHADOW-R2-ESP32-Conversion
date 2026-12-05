@@ -27,9 +27,11 @@ CLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 # value text in boards.py -> the MPN / comment JLC should match
 MPN = {
     "74AHCT125": "74AHCT125D", "MAX3485": "SP3485EN-L/TR", "SM712": "SM712-02HTG",
-    "D_SMA": "SS34", "D_SMB": "SMBJ33A", "FUSE": "1812L075/33MR",
+    "D_SMA": "SS34", "D_SMB": "SMBJ33A", "FUSE": "SMD1812P075TF/33",
 }
-THT = {"ESP32_DEVKITC_38", "TSR1", "CPOL8", "CPOL6", "TB2", "TB3", "XH2", "XH3", "HDR2", "HDR3", "HDR4", "HDR5", "HDR8"}
+THT = {"ESP32_DEVKITC_38", "TSR1", "CPOL8", "CPOL6", "TB2", "TB3", "XH2", "XH3", "HDR2", "HDR3", "HDR4", "HDR5", "HDR8",
+       # JLC had no 0805 green LED in stock (2026-12-05): D4 is hand-soldered
+       "LED"}
 
 
 def comment(dev, value):
@@ -54,6 +56,9 @@ def comment(dev, value):
 LCSC = {
     "100ohm 1% 0805": "C17408", "1kohm 1% 0805": "C17513", "120ohm 1% 0805": "C17437",
     "10kohm 1% 0805": "C17414", "330ohm 1% 0805": "C17630", "100nF 50V X7R 0805": "C49678",
+    # matched and chosen on JLC's BOM page, 2026-12-05. C13585 is X5R 50V; fine for both 10uF parts.
+    "10uF 50V X7R 1206": "C13585", "10uF 16V X7R 1206": "C13585", "SS34": "C8678", "SMBJ33A": "C3019965",
+    "SM712-02HTG": "C5449363", "74AHCT125D": "C155176", "SMD1812P075TF/33": "C20997",
 }
 
 

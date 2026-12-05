@@ -22,7 +22,7 @@ fine. Prices are rough single-quantity figures from December 2026.
 | D3 | RS485 TVS | SM712-02HTG | SOT-23 | 1 | $0.50 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=SM712-02HTG) |
 | D1 | Schottky diode, 40 V 3 A (reverse-polarity protection) | SS34 | SMA | 1 | $0.20 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=SS34%20SMA) |
 | D2 | TVS diode, 33 V unidirectional | SMBJ33A | SMB | 1 | $0.40 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=SMBJ33A) |
-| F1 | PTC resettable fuse, 0.75 A hold, 33 V | Littelfuse 1812L075/33MR | 1812 | 1 | $0.60 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=1812L075%2F33MR) |
+| F1 | PTC resettable fuse, 0.75 A hold, 33 V | SMD1812P075TF/33 (JLC C20997), or Littelfuse 1812L075/33MR | 1812 | 1 | $0.10 | JLC assembles it. [Digi-Key](https://www.digikey.com/en/products/result?keywords=1812L075%2F33MR) |
 | C1 | 100 µF 50 V electrolytic | Panasonic EEU-FR1H101 | Radial 8 mm, 3.5 mm pitch | 1 | $0.50 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=EEU-FR1H101) |
 | C4 | 100 µF 16 V electrolytic | Panasonic EEU-FR1C101 | Radial 6.3 mm, 2.5 mm pitch | 1 | $0.40 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=EEU-FR1C101) |
 | C2 | 10 µF 50 V X7R | any | 1206 | 1 | $0.30 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=10uF%2050V%20X7R%201206) |
@@ -33,7 +33,7 @@ fine. Prices are rough single-quantity figures from December 2026.
 | R7 | 120 Ω (RS485 termination) | any | 0805 | 1 | $0.02 | |
 | R8 | 10 kΩ | any | 0805 | 1 | $0.02 | |
 | R9–R11 | 330 Ω (coin-slot LEDs) | any | 0805 | 3 | $0.02 | |
-| D4 | Green LED | any | 0805 | 1 | $0.10 | |
+| D4 | Green LED, **hand-soldered** (JLC had none in stock) | Lite-On LTST-C171GKT or Kingbright APT2012SGC | 0805 | 1 | $0.20 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=LTST-C171GKT) |
 | J1, J18 | 2-way screw terminal, 5.08 mm (power in, 5 V out) | Phoenix MKDS 1,5/2-5,08 (1715721) | THT | 2 | $1 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=1715721) |
 | J2 | 3-way screw terminal, 5.08 mm (RS485) | Phoenix MKDS 1,5/3-5,08 (1715734) | THT | 1 | $1.30 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=1715734) |
 | J3, J5, J12 | JST-XH 3-pin vertical header | B3B-XH-A | THT | 3 | $0.15 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=B3B-XH-A) |
