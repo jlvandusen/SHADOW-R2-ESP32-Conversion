@@ -60,7 +60,7 @@ the input-only pins (34–39) and UART0 (1, 3). They are all `#define`s in `Conf
 | GPIO27 (software serial TX) | Body MarcDuino (`MD_BODY_CONNECTED`) |
 | GPIO25 (software serial TX) | SyRen, when the motor port belongs to the ZLAC or hoverboard |
 | GPIO2, GPIO4, GPIO32 | Coin-slot LEDs |
-| `RS485_DE_PIN` | DE+RE pin for a MAX485-style module; −1 for an auto-direction module |
+| GPIO33 (`RS485_DE_PIN`) | RS485 driver enable (DE + /RE) on the carrier board MAX3485. Harmless with an auto-direction module. |
 
 ### Changes from the previous pin use
 

@@ -62,7 +62,7 @@ extern int  time360DomeTurn;
 #define DOME_MD_TX_PIN     26
 #define BODY_MD_TX_PIN     27
 #define SYREN_SOFT_TX_PIN  25
-#define RS485_DE_PIN       -1     // MAX485-style module: its DE+RE pin; auto-direction module: -1
+#define RS485_DE_PIN       33     // carrier board MAX3485 DE+/RE (also fine with an auto-direction module)
 
 const int motorControllerBaudRate = 9600;    // Sabertooth / SyRen
 const int marcDuinoBaudRate = 9600;

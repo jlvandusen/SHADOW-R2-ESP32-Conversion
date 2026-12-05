@@ -1,0 +1,260 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-05T17:41:40",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.5",
+    "schematic_parity": [],
+    "source": "SHADOW-ESP32-CARRIER.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "b2546b1c-8e13-431e-80fa-8485075367b0"
+                },
+                {
+                    "description": "Reference field of H1",
+                    "pos": {
+                        "x": 4.0,
+                        "y": -0.15
+                    },
+                    "uuid": "4ecdcbbd-f988-47eb-a53e-b1120459e978"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "uuid": "b2546b1c-8e13-431e-80fa-8485075367b0"
+                },
+                {
+                    "description": "Reference field of H2",
+                    "pos": {
+                        "x": 116.0,
+                        "y": -0.15
+                    },
+                    "uuid": "34999fdc-479e-476b-8244-3069209c8e1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'nm'",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 24.0,
+                        "y": 28.5
+                    },
+                    "uuid": "84111e5d-75e1-458b-a369-a2bcebc9dcbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J9 on F.Silkscreen",
+                    "pos": {
+                        "x": 2.62,
+                        "y": 79.27
+                    },
+                    "uuid": "214da7f0-6a5f-4604-8484-392f14118ec7"
+                },
+                {
+                    "description": "Reference field of J8",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 79.31
+                    },
+                    "uuid": "d2760b98-a3da-4d03-acb5-e039921bea80"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R10 on F.Silkscreen",
+                    "pos": {
+                        "x": 29.772936,
+                        "y": 69.735
+                    },
+                    "uuid": "003dc18c-2c4e-4393-9a30-900faaa06f9e"
+                },
+                {
+                    "description": "Reference field of R11",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 70.35
+                    },
+                    "uuid": "aaea0be7-e939-4ca5-8fcc-736ec5ddd168"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R10",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 67.35
+                    },
+                    "uuid": "1b7f7d05-9cb9-4efd-8c3c-97d2bbe676b3"
+                },
+                {
+                    "description": "Segment of R9 on F.Silkscreen",
+                    "pos": {
+                        "x": 29.772936,
+                        "y": 66.735
+                    },
+                    "uuid": "825cf966-08e2-47e0-ad29-5548044497c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R1 on F.Silkscreen",
+                    "pos": {
+                        "x": 69.772936,
+                        "y": 35.735
+                    },
+                    "uuid": "61d20755-5cb7-4c76-b293-d93af086ac03"
+                },
+                {
+                    "description": "Reference field of R2",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 36.35
+                    },
+                    "uuid": "84ae2e41-7f93-4785-9483-52b2fff4dbe5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R3",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 39.35
+                    },
+                    "uuid": "a30f6590-ff5d-45f9-b5d6-6a0f74e7d76d"
+                },
+                {
+                    "description": "Segment of R2 on F.Silkscreen",
+                    "pos": {
+                        "x": 69.772936,
+                        "y": 38.735
+                    },
+                    "uuid": "d68f47d1-6931-43f9-a0c4-76d7427ee7aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R3 on F.Silkscreen",
+                    "pos": {
+                        "x": 69.772936,
+                        "y": 41.735
+                    },
+                    "uuid": "376b8c90-fbd9-4dc6-9447-8536eba68d7c"
+                },
+                {
+                    "description": "Reference field of R4",
+                    "pos": {
+                        "x": 70.0,
+                        "y": 42.35
+                    },
+                    "uuid": "6c5c2981-6019-4ee6-88f0-cd34def639b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of J8",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 79.31
+                    },
+                    "uuid": "d2760b98-a3da-4d03-acb5-e039921bea80"
+                },
+                {
+                    "description": "PTH pad 8 [+5V] of J9",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 77.89
+                    },
+                    "uuid": "5f5f1908-49d1-4c93-b76a-b0159c6730f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
