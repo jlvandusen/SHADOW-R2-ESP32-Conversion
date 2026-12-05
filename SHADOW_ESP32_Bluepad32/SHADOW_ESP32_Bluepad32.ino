@@ -11,6 +11,15 @@
  */
 
 #include <Bluepad32.h>
+#include "Config.h"
+#include "DriveController.h"
+#include "MarcDuinoController.h"
+
+// Drive and MarcDuino hardware: foot drive (Sabertooth / ZLAC8015D / hoverboard) and dome drive (SyRen)
+// are chosen in Config.h, with the pin map.
+DriveController driveController;
+MarcDuinoController domeMarcDuino(false);   // Dome board
+MarcDuinoController bodyMarcDuino(true);    // Body board
 
 // ---------- Board detection & LED pin ----------
 #if defined(CONFIG_IDF_TARGET_ESP32)
@@ -66,7 +75,6 @@ static void md_servo_head_center()   { Serial.println("[MD] servo_head_center");
 static void md_servo_head_vertical(int dir) { Serial.printf("[MD] servo_head_vertical dir=%d\n", dir); } // +1 up, -1 down
 static void md_servo_door(bool open) { Serial.printf("[MD] servo_door open=%d\n", open); }
 static void md_lights_toggle()       { Serial.println("[MD] lights_toggle"); }
-static void md_drive_set(int left, int right) { Serial.printf("[MD] drive left=%d right=%d\n", left, right); }
 
 // Map “actions” to your stubs (edit freely)
 void shadow_run_action(ShadowAction a, ControllerPtr pad = nullptr) {
@@ -97,13 +105,15 @@ void shadow_run_action(ShadowAction a, ControllerPtr pad = nullptr) {
 static const int16_t STICK_DEADZONE = 32;
 static inline int16_t dz(int16_t v) { return (abs(v) < STICK_DEADZONE) ? 0 : v; }
 
-// Adapt this to your exact drive math used in the legacy USB Host code.
-void shadow_drive_from_sticks(int16_t lx, int16_t ly, int16_t rx, int16_t ry) {
-  // Example: tank drive uses both Y axes (invert Y as needed)
-  int left  = -dz(ly);
-  int right = -dz(ry);
-  // Scale as needed to PWM range; here we just pass raw values for illustration.
-  md_drive_set(left, right);
+// Same mapping as the PS3 SHADOW: left stick drives the feet (L2 held = drivespeed2), right stick X turns the dome.
+// Bluepad32 axes run about -511..512 with up = negative, the same sense as the PS3 hat (0 = up).
+static inline int scaleAxis(int16_t v, int outMax) { return (int)constrain((long)v * outMax / 512, -outMax, outMax); }
+
+void shadow_drive_from_sticks(int16_t lx, int16_t ly, int16_t rx, bool turbo) {
+  int footSpeed = scaleAxis(ly, turbo ? drivespeed2 : drivespeed1);
+  int footTurn  = scaleAxis(lx, turnspeed) * invertTurnDirection;
+  driveController.setFootTarget(footSpeed, footTurn);
+  driveController.setDomeTarget(scaleAxis(rx, domespeed));
 }
 
 // ---------- Bluepad32 globals ----------
@@ -128,6 +138,7 @@ void onConnectedController(ControllerPtr ctl) {
       ControllerProperties p = ctl->getProperties();
       Serial.printf("Connected idx=%d model=%s VID=0x%04x PID=0x%04x\n",
                     i, ctl->getModelName().c_str(), p.vendor_id, p.product_id);
+      driveController.stopAll();
       break;
     }
   }
@@ -138,6 +149,7 @@ void onDisconnectedController(ControllerPtr ctl) {
     if (g_ctl[i]==ctl) {
       g_ctl[i]=nullptr;
       g_state[i] = BtnState{};
+      driveController.stopAll();   // lost controller: stop the droid
       Serial.printf("Disconnected idx=%d\n", i);
       break;
     }
@@ -158,8 +170,9 @@ void processGamepad(ControllerPtr pad) {
   int16_t throttle = pad->throttle();  // R2 (gas)
   int16_t brake    = pad->brake();     // L2 (brake)
 
-  // Drive mapping (adapt to your legacy math)
-  shadow_drive_from_sticks(lx, ly, rx, ry);
+  // Drive: left stick feet, right stick X dome, L2 held = fast speed
+  (void)ry;
+  shadow_drive_from_sticks(lx, ly, rx, brake > 128);
 
   // Bitmasks & DPAD
   uint32_t buttons_now = pad->buttons();     // face/shoulders/stick-press
@@ -244,6 +257,12 @@ void setup() {
 
   Serial.printf("SHADOW ESP32 Bluepad32 running on %s\n", BOARD_NAME);
 
+  driveController.init();
+  domeMarcDuino.init();
+#ifdef MD_BODY_CONNECTED
+  bodyMarcDuino.init();
+#endif
+
   // Mandatory Bluepad32 init + allow new connections
   BP32.setup(&onConnectedController, &onDisconnectedController);
   BP32.enableNewBluetoothConnections(true);
@@ -263,6 +282,15 @@ void loop() {
       anyConnected = true;
     }
   }
+  if (!anyConnected) {             // no controller: no motion
+    driveController.setFootTarget(0, 0);
+    driveController.setDomeTarget(0);
+  }
+  driveController.update();        // ramping + motor commands every motorSerialLatency ms
+  domeMarcDuino.runCustomSequences();
+#ifdef MD_BODY_CONNECTED
+  bodyMarcDuino.runCustomSequences();
+#endif
   digitalWrite(LED_PIN, anyConnected ? HIGH : LOW); // “connected” indicator
   delay(10);
 }

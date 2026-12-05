@@ -30,7 +30,7 @@ public:
   void runCustomSequences();  // Call every loop - handles timed panel opens/closes
 
 private:
-  HardwareSerial* _serial;
+  Print* _serial;   // dome: UART1, body: TX-only software serial (see Config.h pin map)
   bool _isBody;
 
   // Panel state tracking for custom sequences

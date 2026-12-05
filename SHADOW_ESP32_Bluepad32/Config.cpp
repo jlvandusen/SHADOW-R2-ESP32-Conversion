@@ -1,5 +1,4 @@
 #include "Config.h"
-// #define USE_BLUEPAD32
 
 // === Drive Settings ===
 byte drivespeed1 = 100;
@@ -15,8 +14,18 @@ int  invertTurnDirection = -1;
 byte domeAutoSpeed = 60;
 int  time360DomeTurn = 1250;
 
+// === Foot drive backends ===
+uint8_t  zlacNodeId = 1;
+int16_t  zlacMaxRpm = 200;          // 200 rpm on the 131 mm ZLTECH wheel = 1.37 m/s at full stick
+uint16_t zlacAccelMs = 400, zlacDecelMs = 400;
+uint16_t zlacWatchdogMs = 300;      // driver stops both motors if the ESP32 goes quiet this long
+bool     zlacInvertLeft = false, zlacInvertRight = true;   // mirrored feet
+
+int16_t  hoverMaxCmd = 600;
+bool     hoverInvertSpeed = false, hoverInvertSteer = false;
+
 // === Coin Slot ===
-int COIN_SLOT_LED_PINS[numberOfCoinSlotLEDs] = {2, 3, 4};
+int COIN_SLOT_LED_PINS[numberOfCoinSlotLEDs] = {2, 4, 32};   // was {2, 3, 4}: GPIO3 is UART0 RX
 unsigned long nextCoinSlotLedFlash[numberOfCoinSlotLEDs];
 int coinSlotLedState[numberOfCoinSlotLEDs];
 

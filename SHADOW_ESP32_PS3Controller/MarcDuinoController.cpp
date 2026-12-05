@@ -1,20 +1,23 @@
 #include "MarcDuinoController.h"
 #include "Config.h"
 
-// Define the two serial instances - adjust pins as needed for your ESP32 board
-HardwareSerial DomeSerial(1);   // UART1 - e.g., RX=GPIO16, TX=GPIO17
-HardwareSerial BodySerial(2);   // UART2 - e.g., RX=GPIO18, TX=GPIO19
+#include <SoftwareSerial.h>
+
+// Dome MarcDuino on a hardware UART; body MarcDuino on a TX-only software serial (it only receives commands).
+// The old code put the body board on UART2, which the motor port also uses, and on GPIO18/19, which the
+// USB Host Shield's SPI bus uses. Pins live in Config.h.
+HardwareSerial DomeSerial(DOME_MD_UART_NUM);
+EspSoftwareSerial::UART BodySerial;
 
 MarcDuinoController::MarcDuinoController(bool isBody) : _isBody(isBody) {
-  _serial = isBody ? &BodySerial : &DomeSerial;
+  _serial = isBody ? (Print*)&BodySerial : (Print*)&DomeSerial;
 }
 
 void MarcDuinoController::init() {
-  // You can remap pins here if needed
   if (!_isBody) {
-    DomeSerial.begin(marcDuinoBaudRate, SERIAL_8N1, 16, 17);  // Example: RX=16, TX=17
+    DomeSerial.begin(marcDuinoBaudRate, SERIAL_8N1, DOME_MD_RX_PIN, DOME_MD_TX_PIN);
   } else {
-    BodySerial.begin(marcDuinoBaudRate, SERIAL_8N1, 18, 19);   // Example: RX=18, TX=19
+    BodySerial.begin(marcDuinoBaudRate, SWSERIAL_8N1, -1, BODY_MD_TX_PIN);
   }
 }
 
