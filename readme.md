@@ -6,6 +6,10 @@ This is SHADOW ported to the ESP32, in two variants that share the same drive an
 - `SHADOW_ESP32_Bluepad32`: PS4/PS5/Xbox/Switch and other Bluetooth pads through Bluepad32 (board:
   **esp32-bluepad32:esp32**).
 
+**Build guide:** [hardware/docs/shadow_esp32_guide.html](hardware/docs/shadow_esp32_guide.html) covers the carrier
+board, its pin map and connectors, a wiring diagram for each drive option, the BOM, JLCPCB ordering (assembled or bare),
+assembly, power-up tests, firmware and bring-up. Open it in a browser.
+
 ## Choosing the drive hardware
 
 Set this in `Config.h`: exactly one foot drive and one dome drive. The build stops with an error otherwise.
