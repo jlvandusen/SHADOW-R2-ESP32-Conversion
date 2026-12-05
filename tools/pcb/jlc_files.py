@@ -1,0 +1,83 @@
+"""JLCPCB assembly files for the carrier: BOM (Comment, Designator, Footprint, LCSC Part #) and CPL (Designator,
+Mid X, Mid Y, Layer, Rotation), from tools/pcb/boards.py and the routed .kicad_pcb.
+
+    python tools/pcb/jlc_files.py
+
+Only SMD parts go in the assembly BOM by default; through-hole parts (regulator, electrolytics, terminals,
+JST-XH, headers, DevKit sockets) are hand-soldered. --tht adds them for JLC's through-hole assembly.
+LCSC numbers are left blank on purpose: JLC's BOM tool matches each line by the MPN in "Comment".
+Fill the column after matching if you want a repeatable re-order.
+"""
+from __future__ import annotations
+
+import csv
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import boards  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+NAME = "SHADOW-ESP32-CARRIER"
+BOARD_DIR = ROOT / "hardware/pcb" / NAME
+OUT = BOARD_DIR / "jlcpcb"
+CLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
+
+# value text in boards.py -> the MPN / comment JLC should match
+MPN = {
+    "74AHCT125": "74AHCT125D", "MAX3485": "MAX3485ESA+ (or SP3485EN-L/TR)", "SM712": "SM712-02HTG",
+    "D_SMA": "SS34", "D_SMB": "SMBJ33A", "FUSE": "1812L075/33MR",
+}
+THT = {"ESP32_DEVKITC_38", "TSR1", "CPOL8", "CPOL6", "TB2", "TB3", "XH2", "XH3", "HDR2", "HDR3", "HDR4", "HDR5", "HDR8"}
+
+
+def comment(dev, value):
+    if dev in MPN:
+        return MPN[dev]
+    v = value.replace("uF", "µF").replace(" X7R", "")
+    if dev == "R":
+        return f"{value.replace('R', 'Ω') if value.endswith('R') else value + 'Ω'} 1% 0805"
+    if dev in ("C", "C1206"):
+        pkg = "0805" if dev == "C" else "1206"
+        return f"{v} X7R {pkg}" if "50" in v or "16" in v else f"{v} 50V X7R {pkg}"
+    if dev == "LED":
+        return "Green LED 0805"
+    return value
+
+
+def main(argv):
+    tht = "--tht" in argv
+    OUT.mkdir(parents=True, exist_ok=True)
+    b = boards.carrier()
+    pos = OUT / "pos_raw.csv"
+    subprocess.run([str(CLI), "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both",
+                    "-o", str(pos), str(BOARD_DIR / f"{NAME}.kicad_pcb")], check=True, capture_output=True)
+    rows = list(csv.DictReader(pos.read_text(encoding="utf-8").splitlines()))
+    pos.unlink()
+    groups = {}
+    for ref, (dev, value, _) in b.parts.items():
+        if dev in THT and not tht:
+            continue
+        lib, fp = boards.DEVICES[dev]["fp"]
+        key = (comment(dev, value), fp)
+        groups.setdefault(key, []).append(ref)
+    with open(OUT / "BOM_JLC.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
+        for (c, fp), refs in sorted(groups.items(), key=lambda kv: kv[1][0]):
+            w.writerow([c, ",".join(sorted(refs, key=lambda r: (r.rstrip("0123456789"), int(r.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ") or 0)))), fp, ""])
+    placed = {r for refs in groups.values() for r in refs}
+    with open(OUT / "CPL_JLC.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        for r in rows:
+            if r["Ref"] in placed:
+                # KiCad y is down, JLC wants the board's y up: kicad-cli pos export already uses y up
+                w.writerow([r["Ref"], f'{float(r["PosX"]):.3f}mm', f'{float(r["PosY"]):.3f}mm',
+                            "Top" if r["Side"] == "top" else "Bottom", f'{float(r["Rot"]):.0f}'])
+    print(f"BOM lines {len(groups)}, placed parts {len(placed)} -> {OUT}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
