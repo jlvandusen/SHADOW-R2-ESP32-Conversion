@@ -7,6 +7,8 @@
  *   - Dual MarcDuino v1.5 boards (Dome + Body)
  *   - Sabertooth (feet) + SyRen (dome) on shared packetized serial
  *   - Full original SHADOW button logic with custom panels
+ *   - Settings (drive type, speeds, button map) changeable at runtime: USB serial menu, stored in NVS
+ *     (type "help" at 115200; see docs/SETTINGS.md)
  */
 
 #include "Config.h"
@@ -28,6 +30,7 @@
 #include "PS3Controller.h"
 #include "DriveController.h"
 #include "MarcDuinoController.h"
+#include "SettingsMenu.h"
 
 // === Global Instances ===
 PS3Controller ps3Controller;        // Always created with no arguments
@@ -36,7 +39,9 @@ MarcDuinoController domeMarcDuino(false);   // Dome board
 MarcDuinoController bodyMarcDuino(true);    // Body board
 
 void setup() {
+  Serial.setRxBufferSize(1024);   // room for an "import" line while the loop is busy
   Serial.begin(115200);
+  settingsBegin();                // Config.cpp defaults, then anything saved from the serial menu
 
 #ifdef SHADOW_DEBUG
   Serial.println(F("\n=== SHADOW ESP32 R2-D2 Controller Starting ==="));
@@ -63,11 +68,10 @@ void setup() {
   driveController.init();
   domeMarcDuino.init();
 
-#ifdef MD_BODY_CONNECTED
-  bodyMarcDuino.init();
-#endif
+  if (settings.mdBodyConnected) bodyMarcDuino.init();
 
   ps3Controller.init();
+  settingsMenuBegin();
 
   // === Coin Slot Random LED Blinking Setup ===
   for (int i = 0; i < numberOfCoinSlotLEDs; i++) {
@@ -97,9 +101,10 @@ void loop() {
   // === Custom Panel Sequences ===
   domeMarcDuino.runCustomSequences();
 
-#ifdef MD_BODY_CONNECTED
-  bodyMarcDuino.runCustomSequences();
-#endif
+  if (settings.mdBodyConnected) bodyMarcDuino.runCustomSequences();
+
+  // === Serial settings menu (non-blocking) ===
+  settingsMenuTask();
 
   // === Coin Slot LED Animation ===
   flashCoinSlotLEDs();

@@ -4,48 +4,43 @@
 #include <Arduino.h>
 #include <HardwareSerial.h>
 
+// One MarcDuino board (dome or body). Buttons reach it through the button map (Settings.h, buttonMapDispatch).
 class MarcDuinoController {
 public:
   // Constructor: false = Dome board, true = Body board
   MarcDuinoController(bool isBody = false);
 
   void init();
-  void sendRaw(const String& cmd);
-  void sendSound(int bank);  // Helper for happy/sad/excited sounds
+  bool ready() const { return _ready; }
 
-  // Full buttonPush with support for custom panel sequences (10 panels)
-  void buttonPush(int type, int func,
-                  int mp3 = 0, int ld = 0, int panel = 0,
-                  bool dp1 = false, int dp1_delay = 0, int dp1_time = 0,
-                  bool dp2 = false, int dp2_delay = 0, int dp2_time = 0,
-                  bool dp3 = false, int dp3_delay = 0, int dp3_time = 0,
-                  bool dp4 = false, int dp4_delay = 0, int dp4_time = 0,
-                  bool dp5 = false, int dp5_delay = 0, int dp5_time = 0,
-                  bool dp6 = false, int dp6_delay = 0, int dp6_time = 0,
-                  bool dp7 = false, int dp7_delay = 0, int dp7_time = 0,
-                  bool dp8 = false, int dp8_delay = 0, int dp8_time = 0,
-                  bool dp9 = false, int dp9_delay = 0, int dp9_time = 0,
-                  bool dp10 = false, int dp10_delay = 0, int dp10_time = 0);
+  void sendRaw(const String& cmd);   // cmd + "\r"; dropped if init() was not called (e.g. no body board)
+  void sendSound(int bank);          // random sound from bank 1 excited, 2 happy, 3 sad (drive sounds)
+  void sendFunction(int func);       // ":NN"  MarcDuino function (classic SHADOW button type 1)
+  void sendSoundFile(int mp3);       // "$N"   sound, nothing if mp3 <= 0 (classic SHADOW button type 2)
+
+  // Timed panel sequence: "panel:delay_s:open_s" items separated by commas, panel 1..10.
+  // Each panel opens (":OPnn") after its delay and closes (":CLnn") after its open time.
+  void startPanelSequence(const char* spec);
 
   void runCustomSequences();  // Call every loop - handles timed panel opens/closes
 
 private:
   Print* _serial;   // dome: UART1, body: TX-only software serial (see Config.h pin map)
   bool _isBody;
+  bool _ready = false;
 
-  // Panel state tracking for custom sequences
   struct PanelState {
     bool active = false;
-    unsigned long startTime = 0;
-    int stayOpenTime = 0;
-    int openDelay = 0;
     bool isOpen = false;
+    unsigned long startTime = 0;   // sequence start, then the moment it opened
+    unsigned long openDelay = 0;   // ms
+    unsigned long stayOpenTime = 0;
   };
 
-  PanelState dp[10];  // dp[0] = DP1, dp[9] = DP10
+  PanelState dp[10];  // dp[0] = panel 1, dp[9] = panel 10
   bool runningCustRoutine = false;
 
-  void sendPanelCommand(int panelNum, bool open);
+  void sendPanelCommand(int panelNum, bool open);   // panelNum 1..10
 };
 
 #endif
