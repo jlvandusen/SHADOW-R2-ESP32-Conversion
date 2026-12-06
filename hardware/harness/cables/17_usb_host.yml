@@ -1,0 +1,53 @@
+# W16 USB Host Shield mini: carrier J9 -> USB Host Shield mini (MAX3421E, 3.3 V, Arduino Pro Mini footprint).
+# PS3 variant (SHADOW_ESP32_PS3Controller) only; the Bluepad32 variant uses the ESP32's own Bluetooth.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J9  HDR8 1x8 2.54 mm male header, "USB HOST MINI: 3V3 GND SCK MISO MOSI SS INT VBUS5V". Silk "USB HOST".
+#       1 +3V3, 2 GND, 3 SPI_SCK GPIO18, 4 SPI_MISO GPIO19, 5 SPI_MOSI GPIO23, 6 USB_SS GPIO5, 7 USB_INT GPIO17,
+#       8 +5V (VBUS feed, from the TRACO 5 V rail; J18/J19 share it, 0.5 A budget).
+#       USB Host Shield 2.0 library defaults on ESP32 (board docstring).
+#
+# Device side: USB Host Shield mini (MAX3421E) sold for the Arduino Pro Mini, signal pins on the Pro Mini pin
+#   positions: D10 SS, D11 MOSI, D12 MISO, D13 SCK, D9 INT, VCC (3.3 V), GND, RST (MAX3421E reset)
+#   (USB Host Shield 2.0 library, https://github.com/felis/USB_Host_Shield_2.0 ; the mini board's silkscreen).
+#   VBUS: the mini feeds the USB socket's VBUS from its 3.3 V VCC through a PCB trace. Cut that trace (beside the
+#   VBUS pad, near the USB socket) and feed the VBUS pad with 5 V from J9 pin 8, so the Bluetooth dongle gets 5 V
+#   (hardware/CARRIER_BOM.md, "Modules that plug in"). VERIFY with a meter after the cut: VBUS to VCC open.
+#   RST: J9 has no reset pin. The MAX3421E reset must not float: on many minis RST goes only to the Pro Mini RST
+#   pad. VERIFY, and if it is not pulled up on your board, solder a short link RST -> VCC (3.3 V) on the mini.
+#   Never feed 5 V into the mini's VCC: the MAX3421E is a 3.3 V part.
+
+metadata:
+  title: "W16 USB Host Shield mini: carrier J9 (PS3 variant)"
+  harness:
+    W16: {short: "USB HOST SPI", link: ["CARRIER:J9", USBHOST], system: [ps3], optional: "PS3 variant only", end_a: "CARRIER J9 USB HOST", end_b: "USB HOST MINI (MAX3421E)"}
+
+connectors:
+  J9:
+    type: "DuPont 1x8 housing, mates carrier J9 (USB HOST)"
+    subtype: 2.54 mm
+    pinlabels: ["3V3", "GND", "SCK IO18", "MISO IO19", "MOSI IO23", "SS IO5", "INT IO17", "VBUS 5V"]
+    notes: "Pin 1 = 3V3 (square pad). Mark pin 1 on the housing."
+    additional_components:
+      - type: DuPont 2.54 mm female crimp terminal
+        qty_multiplier: populated
+  UHS:
+    type: USB Host Shield mini (MAX3421E, 3.3 V)
+    subtype: solder to pads (or 2.54 mm header)
+    pinlabels: ["VCC 3.3V", "GND", "D13 SCK", "D12 MISO", "D11 MOSI", "D10 SS", "D9 INT", "VBUS pad (trace cut)"]
+    ignore_in_bom: true
+    notes: "Cut the VBUS-to-VCC trace first. 5 V on VBUS only, never on VCC.\nRST: tie to VCC on the mini if not pulled up (VERIFY)."
+
+cables:
+  W16:
+    type: 8-way ribbon (or 8 DuPont leads)
+    gauge: 28 AWG
+    show_equiv: true
+    length: 0.25
+    colors: [RD, BK, YE, GN, BU, VT, GY, OG]
+    notes: "Keep the SPI run short (25 cm or less)."
+
+connections:
+  - - J9: [1-8]
+    - W16: [1-8]
+    - UHS: [1-8]

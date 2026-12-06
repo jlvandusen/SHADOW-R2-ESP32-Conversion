@@ -1,0 +1,51 @@
+# W15 body MarcDuino: carrier J7 -> body MarcDuino serial input (RX, GND), 9600 baud (MD_BODY_CONNECTED).
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J7  XH2 JST-XH B2B-XH-A, "BODY MARCDUINO: 1 SER, 2 GND". Silk "BODY MD".
+#       BODY_SER = GPIO27 (software serial TX) -> 74AHCT125 2A/2Y (5 V buffered) -> R2 100R -> J7.1 (+ J17.1). J7.2 GND.
+#
+# Device side: as W14 (dome MarcDuino). Commands at 9600 8N1 into the board's RX pin (CuriousMarc command
+#   reference, https://www.curiousmarc.com/r2-d2/marcduino-system/marcduino-software-reference/marcduino-command-reference).
+#   Header name and pin order: VERIFY on the board's silkscreen; single 1-pin DuPont housings on RX and GND.
+#   Do not connect the MarcDuino's 5V to the carrier.
+
+metadata:
+  title: "W15 body MarcDuino: carrier J7 to body MarcDuino RX"
+  harness:
+    W15: {short: "BODY MD SERIAL", link: ["CARRIER:J7", MD_BODY], system: [sabertooth, zlac, hoverboard], end_a: "CARRIER J7 BODY MD", end_b: "BODY MARCDUINO RX GND"}
+
+connectors:
+  J7:
+    type: "JST XHP-2 housing, mates carrier J7 (BODY MD)"
+    pn: JST XHP-2
+    pinlabels: ["SER (TX out)", "GND"]
+    notes: "5 V buffered TX (GPIO27 soft serial), 9600 8N1."
+    additional_components:
+      - type: JST XH crimp, 28-22 AWG
+        pn: JST SXH-001T-P0.6
+        qty_multiplier: populated
+  MDB:
+    type: Body MarcDuino (v1/v1.5/v2)
+    subtype: serial input pins (VERIFY silkscreen)
+    ignore_in_bom: true
+    pinlabels: [RX, GND]
+    notes: "Land on the pins marked RX and GND.\nMarcDuino 5V NOT connected to the carrier."
+    additional_components:
+      - type: DuPont 2.54 mm 1-pin housing
+        qty_multiplier: populated
+      - type: DuPont 2.54 mm female crimp terminal
+        qty_multiplier: populated
+
+cables:
+  W15:
+    type: 2-core, twisted
+    gauge: 24 AWG
+    show_equiv: true
+    length: 0.6
+    colors: [VT, BK]
+    wirelabels: [SER, GND]
+
+connections:
+  - - J7: [1, 2]
+    - W15: [1, 2]
+    - MDB: [1, 2]

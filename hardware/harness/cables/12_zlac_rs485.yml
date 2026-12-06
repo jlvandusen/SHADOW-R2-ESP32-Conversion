@@ -1,0 +1,82 @@
+# W12 motor RS485: carrier J2 -> ZLTECH ZLAC8015D J4 communication port, Modbus RTU 115200 baud, node 1.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J2  TB3 Phoenix MKDS 1,5/3-5,08 screw terminal, "RS485 to ZLAC8015D: 1 A, 2 B, 3 GND". Silk "RS485 A B GND".
+#   J12 XH3 "RS485 alt (JST-XH): 1 A, 2 B, 3 GND" is the same three nets (use an XHP-3 plug there instead if you like).
+#   U4 MAX3485 (3.3 V), D3 SM712 TVS, DE/RE on GPIO33. RS485_A -> JP2 pin 1, JP2 pin 2 -> R7 120R -> RS485_B:
+#   fit the JP2 shunt to terminate the carrier end (the carrier is one end of the bus).
+#   JP1 must be on 1-2 (RS485) so the MAX3485 RO reaches GPIO21 (UART2 RX).
+#
+# Device side: ZLTECH "ZLAC8015D Servo Driver Manual (Special for Hub Servo Motor) V1.01",
+#   3.1.4 J4 (Communication port), 2x4 header: pin 1 CANH, 3 CANL, 2 A, 4 B (RS485), 5 CANH, 7 CANL, 6 A, 8 B
+#   (pins 5-8 repeat 1-4 for daisy-chaining). 3.4: "Please use shielded twisted-pair cables for communication cable
+#   and make ground connection to ensure stable communication." J4 has no GND pin: the manual does not say which GND
+#   to use. Here the reference GND goes to the control port J3/J5 pin 10 (GND, beside its 5V OUT on pin 9) -
+#   VERIFY on your driver with a meter that pin 10 is common with the DC GND terminal; if it is isolated, use the
+#   DC GND terminal of the power port instead.
+#   Copy found at https://fabacademy.org/2025/labs/rwanda/students/reginald-itiseng/Final_Project/motor%20driver%20data%20sheets/ZLAC8015D_help.pdf
+#   Driver-end 120R termination: by DIP switch (search result summary of the ZLAC8015D manual: "RS485 terminating
+#   resistance ... SW2 = ON, effective"). The V1.01 manual's DIP section page is blank in the copy above: VERIFY on
+#   the label of your driver before switching.
+#   Mating plug for J4: 2x4 dual-row housing; ZLTECH ships the plug with the driver. Pitch and series not stated in
+#   the manual - VERIFY (measure the header; often 2.54 mm or Molex Micro-Fit-like). Pins 2/4 only.
+
+metadata:
+  title: "W12 motor RS485: carrier J2 to ZLAC8015D J4"
+  harness:
+    W12: {short: "MOTOR RS485", link: ["CARRIER:J2", FOOT], system: [zlac], end_a: "CARRIER J2 RS485 A B GND", end_b: "ZLAC J4 A=2 B=4, GND J3 pin10"}
+
+connectors:
+  J2:
+    type: "Carrier J2 RS485 A B GND"
+    subtype: Phoenix MKDS 1,5/3-5,08 (on board)
+    pinlabels: ["1 A", "2 B", "3 GND"]
+    ignore_in_bom: true
+    notes: "Fit JP2 shunt = 120R termination at the carrier.\nJP1 on 1-2 (RS485). Shield drain to pin 3 here only."
+    additional_components:
+      - type: Ferrule 0.25 mm2 (24 AWG), insulated, 8 mm
+        pn: Phoenix AI 0,25-8 YE (3203037)
+        qty: 2
+      - type: Twin ferrule 2 x 0.5 mm2 (GND + drain)
+        pn: Phoenix AI-TWIN 2 x 0,5-8 WH
+        qty: 1
+  ZJ4:
+    type: "ZLAC8015D J4 communication port"
+    subtype: 2x4 plug supplied with driver (VERIFY)
+    pinlabels: ["1 CANH", "2 A", "3 CANL", "4 B", "5 CANH", "6 A", "7 CANL", "8 B"]
+    ignore_in_bom: true
+    notes: "RS485 A = pin 2, B = pin 4 (manual 3.1.4).\nDriver-end 120R: DIP SW2 ON (VERIFY)."
+    additional_components:
+      - type: Crimp pin for ZLAC J4 plug (VERIFY series)
+        qty_multiplier: populated
+  ZJ3:
+    type: "ZLAC8015D J3 control port (GND ref)"
+    subtype: 2x5 plug supplied with driver (VERIFY)
+    pins: [9, 10]
+    pinlabels: ["5V OUT (n.c.)", "GND"]
+    ignore_in_bom: true
+    notes: "GND reference only. VERIFY pin 10 is common with DC GND."
+    additional_components:
+      - type: Crimp pin for ZLAC J3 plug (VERIFY series)
+        qty_multiplier: populated
+
+cables:
+  W12:
+    type: "shielded 120R twisted pair (A/B) + GND core, e.g. Belden 9842 or shielded Cat5e"
+    gauge: 24 AWG
+    show_equiv: true
+    length: 0.6
+    colors: [WHOG, OG, BN]
+    wirelabels: [A, B, GND]
+    shield: true
+    notes: "A/B are one twisted pair. Shield/drain earthed at the carrier end only."
+
+connections:
+  - - J2: [1, 2]
+    - W12: [1, 2]
+    - ZJ4: [2, 4]
+  - - J2: [3]
+    - W12: [3]
+    - ZJ3: [10]
+  - - J2: [3]
+    - W12: [s]

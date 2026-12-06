@@ -5,3 +5,4 @@ hardware/pcb/**/*-backups/
 hardware/pcb/**/fp-info-cache
 hardware/pcb/**/*.unrouted.kicad_pcb
 __pycache__/
+tools/harness-venv/

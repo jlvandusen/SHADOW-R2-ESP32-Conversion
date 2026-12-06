@@ -1,0 +1,86 @@
+# W14 dome MarcDuino: carrier J6 -> dome slip ring -> dome MarcDuino master serial input (RX, GND), 9600 baud.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J6  XH2 JST-XH B2B-XH-A, "DOME MARCDUINO: 1 SER, 2 GND". Silk "DOME MD".
+#       DOME_SER = GPIO26 (UART1 TX) -> 74AHCT125 1A/1Y (5 V buffered) -> R1 100R -> J6.1 (+ J16.1 dupont). J6.2 GND.
+#
+# Device side: CuriousMarc MarcDuino system, command reference
+#   (https://www.curiousmarc.com/r2-d2/marcduino-system/marcduino-software-reference/marcduino-command-reference):
+#   the boards take commands "from its Rx pin at 9600 bauds, 8 bits, no parity, one stop"; the master forwards to
+#   the slave from its own output. MarcDuino ATmega328P pin map: "PD0 - RX0 ... (fixed by hardware, serial)"
+#   (https://www.curiousmarc.com/r2-d2/marcduino-system/marcduino-software-reference/pin-assigments).
+#   The header that carries RX0 on the v1 / v1.5 / v2 master is labelled on the board, but its name and pin order
+#   are not published as text: VERIFY on your board's silkscreen and land the two wires on the pins marked RX and
+#   GND (single 1-pin DuPont housings, so the pin order of that header does not matter). Do not connect the
+#   MarcDuino's 5V pin to anything from the carrier: the dome has its own 5 V supply.
+#   Only GND and SER cross the slip ring; use two spare slip-ring circuits.
+# Lengths are editable defaults: carrier on the body frame to the slip ring, slip ring to the dome master.
+
+metadata:
+  title: "W14 dome MarcDuino: carrier J6 to dome master RX via slip ring"
+  harness:
+    W14A: {short: "DOME MD SERIAL", link: ["CARRIER:J6", SLIP], system: [sabertooth, zlac, hoverboard], end_a: "CARRIER J6 DOME MD", end_b: "SLIP RING BODY SIDE"}
+    W14B: {short: "DOME MD SERIAL", link: [SLIP, MD_DOME], system: [sabertooth, zlac, hoverboard], end_a: "SLIP RING DOME SIDE", end_b: "DOME MARCDUINO RX GND"}
+
+connectors:
+  J6:
+    type: "JST XHP-2 housing, mates carrier J6 (DOME MD)"
+    pn: JST XHP-2
+    pinlabels: ["SER (TX out)", "GND"]
+    notes: "5 V buffered TX (UART1, GPIO26), 9600 8N1."
+    additional_components:
+      - type: JST XH crimp, 28-22 AWG
+        pn: JST SXH-001T-P0.6
+        qty_multiplier: populated
+  SRB:
+    type: Dome slip ring, body side
+    subtype: two spare circuits
+    pinlabels: [SER, GND]
+    ignore_in_bom: true
+    notes: "Solder + heat-shrink to the slip-ring leads."
+    additional_components:
+      - type: Heat-shrink sleeve 3 mm
+        qty_multiplier: populated
+  SRD:
+    type: Dome slip ring, dome side
+    subtype: same two circuits
+    pinlabels: [SER, GND]
+    ignore_in_bom: true
+    additional_components:
+      - type: Heat-shrink sleeve 3 mm
+        qty_multiplier: populated
+  MDD:
+    type: Dome MarcDuino master (v1/v1.5/v2)
+    subtype: serial input pins (VERIFY silkscreen)
+    ignore_in_bom: true
+    pinlabels: [RX, GND]
+    notes: "Land on the pins marked RX and GND.\nMarcDuino 5V NOT connected to the carrier."
+    additional_components:
+      - type: DuPont 2.54 mm 1-pin housing
+        qty_multiplier: populated
+      - type: DuPont 2.54 mm female crimp terminal
+        qty_multiplier: populated
+
+cables:
+  W14A:
+    type: 2-core, twisted
+    gauge: 24 AWG
+    show_equiv: true
+    length: 0.8
+    colors: [WH, BK]
+    wirelabels: [SER, GND]
+  W14B:
+    type: 2-core, twisted
+    gauge: 24 AWG
+    show_equiv: true
+    length: 0.4
+    colors: [WH, BK]
+    wirelabels: [SER, GND]
+
+connections:
+  - - J6: [1, 2]
+    - W14A: [1, 2]
+    - SRB: [1, 2]
+  - - SRD: [1, 2]
+    - W14B: [1, 2]
+    - MDD: [1, 2]

@@ -1,0 +1,75 @@
+# W17 coin-slot LEDs: carrier J8 -> three LEDs behind the front-body coin slots, common cathode.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J8  HDR4 1x4 2.54 mm male header, "COIN LEDS: 1 LED1, 2 LED2, 3 LED3, 4 GND". Silk "COIN".
+#       LED1 = GPIO2 -> R9 330R, LED2 = GPIO4 -> R10 330R, LED3 = GPIO32 -> R11 330R. Pin 4 GND.
+#       The series resistors are on the board: wire the LEDs directly (anode to J8.1-3, cathode to J8.4).
+#       330R from a 3.3 V GPIO gives about 4 mA with a red LED (Vf ~2.0 V), about 1 mA with a white/blue LED.
+#       GPIO2 is a strapping pin (must be low/floating at boot): an LED to GND through 330R is fine.
+#
+# Device side: 5 mm (or 3 mm) LEDs, anode = long leg. The three cathodes are joined at the LEDs (SPL1).
+
+metadata:
+  title: "W17 coin-slot LEDs: carrier J8"
+  harness:
+    W17: {short: "COIN LEDS", link: ["CARRIER:J8", COIN], system: [sabertooth, zlac, hoverboard], end_a: "CARRIER J8 COIN", end_b: "COIN SLOT LEDS 1 2 3"}
+
+connectors:
+  J8:
+    type: "DuPont 1x4 housing, mates carrier J8 (COIN)"
+    subtype: 2.54 mm
+    pinlabels: ["LED1 (IO2)", "LED2 (IO4)", "LED3 (IO32)", "GND"]
+    additional_components:
+      - type: DuPont 2.54 mm female crimp terminal
+        qty_multiplier: populated
+  LED1: &led
+    type: Coin-slot LED 1
+    subtype: 5 mm
+    pinlabels: ["A (long leg)", "K"]
+    ignore_in_bom: true
+    additional_components:
+      - type: Heat-shrink sleeve 3 mm
+        qty_multiplier: populated
+  LED2: {<<: *led, type: Coin-slot LED 2}
+  LED3: {<<: *led, type: Coin-slot LED 3}
+  SPL1:
+    style: simple
+    type: Solder-sleeve splice, LED cathodes
+    subtype: 4 wires, 26-22 AWG
+
+cables:
+  W17:
+    type: 4-core
+    gauge: 26 AWG
+    show_equiv: true
+    length: 0.6
+    colors: [RD, YE, GN, BK]
+    wirelabels: [LED1, LED2, LED3, GND]
+  W17K:
+    type: cathode jumpers
+    gauge: 26 AWG
+    length: 0.08
+    colors: [BK, BK, BK]
+
+connections:
+  - - J8: [1]
+    - W17: [1]
+    - LED1: [1]
+  - - J8: [2]
+    - W17: [2]
+    - LED2: [1]
+  - - J8: [3]
+    - W17: [3]
+    - LED3: [1]
+  - - J8: [4]
+    - W17: [4]
+    - SPL1
+  - - SPL1
+    - W17K: [1]
+    - LED1: [2]
+  - - SPL1
+    - W17K: [2]
+    - LED2: [2]
+  - - SPL1
+    - W17K: [3]
+    - LED3: [2]

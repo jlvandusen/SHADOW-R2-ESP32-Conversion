@@ -1,0 +1,145 @@
+# Power harness: battery -> main switch -> fuse block -> carrier J1, foot driver and SyRen.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J1  TB2 Phoenix MKDS 1,5/2-5,08 screw terminal, "POWER IN 7-30 V: 1 +, 2 GND".
+#       Nets: J1.1 VIN_RAW -> F1 PTC 0.75 A -> D1 SS34 -> VIN (D2 SMBJ33A TVS, U1 TRACO TSR 1-2450); J1.2 GND.
+#       The TSR 1-2450 takes 6.5-36 V, but the SMBJ33A input TVS starts to conduct above 33 V, so the board is
+#       rated 7-30 V (silkscreen "7-30V +"). A 7S Li-ion (29.4 V full) or 8S LiFePO4 (29.2 V full) pack is the limit.
+#       NEVER feed J1 from a 36 V hoverboard pack (42 V full) or a 48 V ZLAC pack: use a separate 12 V feed or a DC-DC.
+#
+# Device side:
+#   Sabertooth 2x25 battery terminals B+ / B- (Dimension Engineering Sabertooth 2x25 user's guide, "Battery
+#   Terminals B+ and B-": https://www.dimensionengineering.com/datasheets/Sabertooth2x25.pdf). SyRen 10/25/50: same
+#   B+ / B- names (https://www.dimensionengineering.com/products/syren10).
+#   ZLAC8015D power input port 3.1.1: pin 1 DC, pin 2 GND (24-48 V), pins 3-5 U V W (ZLTECH ZLAC8015D Servo Driver
+#   Manual V1.01, section 3.1.1). 30 A fuse and 14 AWG or heavier per r2d2/motor_drives/docs/BUILD_GUIDE.md.
+#
+# Lengths are editable defaults for a full-size R2 body (battery in the lower body/skirt, fuse block on the rear
+# frame, carrier on the body frame, SyRen at the dome drive). Change `length:` and re-run render.ps1.
+
+metadata:
+  title: "SHADOW ESP32 carrier - power harness (W01-W05)"
+  harness:
+    W01: {short: "BATTERY", link: [BAT, MAINSW], system: [sabertooth, zlac, hoverboard], end_a: "BATTERY XT60", end_b: "MAIN SW IN / FUSE BLK GND"}
+    W02: {short: "SWITCHED +", link: [MAINSW, FUSE], system: [sabertooth, zlac, hoverboard], end_a: "MAIN SW OUT", end_b: "FUSE BLK +IN"}
+    W03: {short: "FOOT DRIVE PWR", link: [FUSE, FOOT], system: [sabertooth, zlac], end_a: "FUSE BLK F1 30A / GND", end_b: "FOOT DRIVER B+ B- (ZLAC DC GND)"}
+    W04: {short: "DOME MOTOR PWR", link: [FUSE, SYREN], system: [sabertooth, zlac, hoverboard], end_a: "FUSE BLK F2 15A / GND", end_b: "SYREN B+ B-"}
+    W05: {short: "CARRIER PWR", link: [FUSE, "CARRIER:J1"], system: [sabertooth, zlac, hoverboard], end_a: "FUSE BLK F3 2A / GND", end_b: "CARRIER J1 + GND"}
+
+connectors:
+  BAT:
+    type: Battery lead
+    subtype: XT60 female (harness side)
+    pn: AMASS XT60H-F
+    pinlabels: ["+", "-"]
+    notes: "12 V SLA/LiFePO4 or 24 V (7S Li-ion / 8S LiFePO4) droid pack.\nBMS on the pack. Max 30 V for the carrier."
+  SW:
+    type: Main switch / e-stop
+    subtype: "40 A DC min., M5 studs"
+    pinlabels: [IN, OUT]
+    additional_components:
+      - type: Ring terminal 12 AWG, M5
+        qty_multiplier: populated
+  FB:
+    type: Fuse block, ATC/ATO blade
+    subtype: 6-way with negative bus (e.g. Blue Sea 5025)
+    pinlabels: ["+IN", "F1 FOOT 30A", "F2 DOME 15A", "F3 CARRIER 2A", "GND IN", "GND1", "GND2", "GND3"]
+    notes: "Fuses: 30 A foot driver, 15 A SyRen 10 (25 A for SyRen 25), 2 A carrier.\nHoverboard drive: F1 unused (its own pack, fuse and switch)."
+    additional_components:
+      - type: Ring terminal 12 AWG, No. 10 stud (W01, W02)
+        qty: 2
+  FOOT:
+    type: Foot driver power input
+    subtype: "Sabertooth B+/B- | ZLAC8015D DC/GND"
+    pinlabels: ["B+ / DC", "B- / GND"]
+    ignore_in_bom: true
+    notes: "12 AWG (ferrule or bare) into the Sabertooth screws (12-30 AWG per DE guide).\nZLAC: 24-48 V only (UVP 16 V); DC/GND on both power blocks? VERIFY."
+    additional_components:
+      - type: Ferrule 4 mm2 (12 AWG), insulated, 10 mm
+        qty_multiplier: populated
+      - type: Ring terminal 12 AWG, No. 10 stud (fuse block end)
+        qty: 2
+      - type: ATC blade fuse 30 A
+        qty: 1
+  DOME:
+    type: SyRen 10/25/50
+    subtype: battery terminals
+    pinlabels: [B+, B-]
+    ignore_in_bom: true
+    additional_components:
+      - type: Ferrule 1.5 mm2 (16 AWG), insulated, 8 mm
+        qty_multiplier: populated
+      - type: Ring terminal 16 AWG, No. 10 stud (fuse block end)
+        qty: 2
+      - type: ATC blade fuse 15 A (25 A for a SyRen 25)
+        qty: 1
+  J1:
+    type: "Carrier J1 POWER IN 7-30 V"
+    subtype: Phoenix MKDS 1,5/2-5,08 (on board)
+    pinlabels: ["1 +", "2 GND"]
+    ignore_in_bom: true
+    notes: "Board has F1 0.75 A PTC + SS34 reverse diode.\n30 V max. (SMBJ33A input TVS)."
+    additional_components:
+      - type: Ferrule 0.5 mm2 (20 AWG), insulated, 8 mm
+        pn: Phoenix AI 0,5-8 WH (3200014)
+        qty_multiplier: populated
+      - type: Ring terminal 20 AWG, No. 10 stud (fuse block end)
+        qty: 2
+      - type: ATC blade fuse 2 A
+        qty: 1
+
+cables:
+  W01:
+    type: silicone wire
+    gauge: 12 AWG
+    show_equiv: true
+    length: 0.4
+    colors: [RD, BK]
+    wirelabels: [BAT+, BAT-]
+  W02:
+    type: silicone wire
+    gauge: 12 AWG
+    show_equiv: true
+    length: 0.2
+    colors: [RD]
+    wirelabels: [SW+]
+  W03:
+    type: silicone wire pair
+    gauge: 12 AWG
+    show_equiv: true
+    length: 0.6
+    colors: [RD, BK]
+    notes: "Sabertooth or ZLAC8015D. ZLAC: 14 AWG minimum (r2d2 build guide)."
+  W04:
+    type: silicone wire pair
+    gauge: 16 AWG
+    show_equiv: true
+    length: 1.0
+    colors: [RD, BK]
+  W05:
+    type: silicone wire pair
+    gauge: 20 AWG
+    show_equiv: true
+    length: 0.6
+    colors: [RD, BK]
+    notes: "Carrier draws under 0.5 A at 12 V (TSR 1-2450, 5 V 1 A max)."
+
+connections:
+  - - BAT: [1]
+    - W01: [1]
+    - SW: [1]
+  - - BAT: [2]
+    - W01: [2]
+    - FB: [5]
+  - - SW: [2]
+    - W02: [1]
+    - FB: [1]
+  - - FB: [2, 6]
+    - W03: [1, 2]
+    - FOOT: [1, 2]
+  - - FB: [3, 7]
+    - W04: [1, 2]
+    - DOME: [1, 2]
+  - - FB: [4, 8]
+    - W05: [1, 2]
+    - J1: [1, 2]

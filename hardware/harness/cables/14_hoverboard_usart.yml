@@ -1,0 +1,60 @@
+# W13 hoverboard USART: carrier J5 -> hoverboard main board LEFT sensor cable (USART2), EFeru
+# hoverboard-firmware-hack-FOC with the USART2 control variant, 115200 baud, 3.3 V logic.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J5  XH3 JST-XH B3B-XH-A, "HOVERBOARD USART 3.3 V: 1 GND, 2 TX>board RX, 3 RX<board TX". Silk "HOVER".
+#       J5.2 HOVER_TX = GPIO22 (UART2 TX, MOTOR_TX) -> R5 100R, direct 3.3 V, NOT through the 74AHCT125 buffer.
+#       J5.3 HOVER_RX_IN -> R6 1k -> JP1 pin 3; JP1 shunt on 2-3 (HOVERBOARD) routes it to GPIO21 (UART2 RX).
+#       J15 HDR3 dupont "1 GND, 2 TX, 3 RX" is wired in parallel.
+#   The crossover (carrier TX to board RX) is done by this cable, by name: J5 pin 2 goes to the board's RX wire.
+#
+# Device side: EFeru hoverboard-firmware-hack-FOC README (https://github.com/EFeru/hoverboard-firmware-hack-FOC):
+#   the two 4-pin sensor cables "break out GND, 12/15V and USART2&3 of the Hoverboard mainboard";
+#   "USART3 (right sideboard cable) is 5V tolerant, USART2 (left sideboard cable) is not 5V tolerant".
+#   USART2 = left sensor cable (long wired): PA2 = USART2 TX, PA3 = USART2 RX (STM32F103/GD32F103 pin map).
+#   The physical pin order and wire colours of the sensor plug are NOT given in the README and vary between boards:
+#   VERIFY with a meter before connecting (board on, the 15V pin reads about 15 V to GND; probe TX for idle-high
+#   3.3 V). The 15V wire is NEVER connected: cut it back and insulate it.
+#   Connector at the board: the sensor header on most split boards is a 4-pin 2.54/2.5 mm JST-XH style - VERIFY.
+#   Common ground: the hoverboard's GND is its 36 V pack negative; this GND wire is the only reference between the
+#   two. Do not power the carrier from the 36 V pack (42 V full is above the carrier's 30 V limit).
+
+metadata:
+  title: "W13 hoverboard USART: carrier J5 to hoverboard USART2 (left sensor cable)"
+  harness:
+    W13: {short: "HOVER USART2", link: ["CARRIER:J5", FOOT], system: [hoverboard], end_a: "CARRIER J5 HOVER", end_b: "HOVERBOARD L SENSOR USART2"}
+
+connectors:
+  J5:
+    type: "JST XHP-3 housing, mates carrier J5 (HOVER)"
+    pn: JST XHP-3
+    pinlabels: ["GND", "TX (out)", "RX (in)"]
+    notes: "3.3 V direct (not buffered), 115200 baud.\nJP1 shunt on 2-3 (HOVERBOARD)."
+    additional_components:
+      - type: JST XH crimp, 28-22 AWG
+        pn: JST SXH-001T-P0.6
+        qty_multiplier: populated
+  HB:
+    type: "Hoverboard LEFT sensor cable (USART2, NOT 5 V tolerant)"
+    subtype: 4-pin plug (VERIFY type and pin order)
+    ignore_in_bom: true
+    pinlabels: ["GND", "PA2 TX (board out)", "PA3 RX (board in)", "15V - DO NOT CONNECT"]
+    notes: "Identify pins with a meter first.\nCut back and insulate the 15V wire."
+    additional_components:
+      - type: Housing + crimps to mate the board's sensor header (VERIFY)
+        qty: 1
+
+cables:
+  W13:
+    type: 3-core
+    gauge: 26 AWG
+    show_equiv: true
+    length: 0.5
+    colors: [BK, BU, GN]
+    wirelabels: [GND, "carrier TX to board RX", "board TX to carrier RX"]
+    notes: "TX/RX crossed in this cable. 15V not connected."
+
+connections:
+  - - J5: [1, 2, 3]
+    - W13: [1, 2, 3]
+    - HB: [1, 3, 2]
