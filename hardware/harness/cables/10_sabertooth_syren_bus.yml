@@ -1,0 +1,102 @@
+# W10 motor bus (Y cable): carrier J3 -> Sabertooth 2x12/2x25/2x32 (address 128) and SyRen 10/25/50 (address 129),
+# packetized serial, 9600 baud, one TX line shared by both drivers.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J3  XH3 JST-XH B3B-XH-A, "SABERTOOTH/SYREN S1 bus: 1 S1, 2 S1, 3 0V". Net ST_S1 = J3.1 + J3.2 + J13.1:
+#       GPIO22 (UART2 TX) -> 74AHCT125 3A/3Y (5 V buffered) -> R3 100R. J3.3 = GND. Silkscreen "ST/SYREN".
+#   J13 HDR2 dupont "ST/SYREN bus dupont: 1 S1, 2 0V" is wired in parallel (alternative, not used here).
+#   Both pin 1 and pin 2 carry S1 so one plug feeds two drivers; the 0V return is spliced (SPL1) 50 mm from the plug.
+#
+# Device side:
+#   Sabertooth 2x25 signal terminal: 0V, 5V, S1, S2. Packetized serial uses S1 (input) and 0V only; S2 is unused.
+#   "Packetized serial automatically detects the transmitted baud rate based on the first character sent, which must
+#   be 170 ... Because Sabertooth uses the same protocol as our SyRen ... both can be used together from the same
+#   serial master." (Sabertooth 2x25 user's guide, Operating Modes Overview, Mode 4,
+#   https://www.dimensionengineering.com/datasheets/Sabertooth2x25.pdf). SyRen 10/25/50: same 0V 5V S1 S2 terminal
+#   (https://www.dimensionengineering.com/datasheets/SyRen10-25.pdf).
+#   DIP switches: packetized serial with address 128 (Sabertooth) and 129 (SyRen) - set them with Dimension
+#   Engineering's DIP switch wizard for your exact model (VERIFY: switch positions differ between 2x12, 2x25 v1/v2,
+#   2x32 and SyRen). 2x32 can also be set from DEScribe.
+#   The 5V terminal of a Sabertooth/SyRen is a BEC OUTPUT. Leave it unconnected: do NOT tie it to the carrier 5 V rail
+#   (J18/J19) or to the ESP32 - two regulators fighting, and the carrier already makes its own 5 V.
+
+metadata:
+  title: "W10 motor bus: carrier J3 to Sabertooth (128) + SyRen (129)"
+  harness:
+    W10A: {short: "MOTOR BUS ST", link: ["CARRIER:J3", FOOT], system: [sabertooth], end_a: "CARRIER J3 ST/SYREN", end_b: "SABERTOOTH S1 0V"}
+    W10B: {short: "MOTOR BUS SYR", link: ["CARRIER:J3", SYREN], system: [sabertooth], end_a: "CARRIER J3 ST/SYREN (pin 2)", end_b: "SYREN S1 0V (DOME)"}
+
+connectors:
+  J3:
+    type: "JST XHP-3 housing, mates carrier J3 (ST/SYREN)"
+    pn: JST XHP-3
+    pinlabels: ["S1", "S1", "0V"]
+    notes: "5 V buffered TX (UART2, GPIO22), 9600 baud.\nPin 3 0V spliced to both branches at SPL1."
+    additional_components:
+      - type: JST XH crimp, 28-22 AWG
+        pn: JST SXH-001T-P0.6
+        qty_multiplier: populated
+  SPL1:
+    style: simple
+    type: Solder-sleeve splice, 0V
+    subtype: 3 wires, 26-22 AWG
+  ST:
+    type: Sabertooth 2x12/2x25/2x32
+    subtype: signal terminal
+    pinlabels: [S1, S2, 0V, 5V]
+    ignore_in_bom: true
+    notes: "DIP: packetized serial, address 128.\nS2 and 5V NOT connected (5V is a BEC output)."
+    additional_components:
+      - type: Ferrule 0.25 mm2 (24 AWG), insulated, 8 mm
+        pn: Phoenix AI 0,25-8 YE (3203037)
+        qty_multiplier: populated
+  SYR:
+    type: SyRen 10/25/50
+    subtype: signal terminal
+    pinlabels: [S1, S2, 0V, 5V]
+    ignore_in_bom: true
+    notes: "DIP: packetized serial, address 129.\nS2 and 5V NOT connected."
+    additional_components:
+      - type: Ferrule 0.25 mm2 (24 AWG), insulated, 8 mm
+        pn: Phoenix AI 0,25-8 YE (3203037)
+        qty_multiplier: populated
+
+cables:
+  W10P:
+    type: 0V pigtail (inside the splice sleeve)
+    gauge: 24 AWG
+    length: 0.05
+    colors: [BK]
+  W10A:
+    type: 2-core, twisted
+    gauge: 24 AWG
+    show_equiv: true
+    length: 0.5
+    colors: [YE, BK]
+    wirelabels: [S1, 0V]
+    notes: "To the foot driver in the lower body."
+  W10B:
+    type: 2-core, twisted
+    gauge: 24 AWG
+    show_equiv: true
+    length: 1.0
+    colors: [YE, BK]
+    wirelabels: [S1, 0V]
+    notes: "To the SyRen at the dome drive. Twist S1 with 0V."
+
+connections:
+  - - J3: [3]
+    - W10P: [1]
+    - SPL1
+  - - J3: [1]
+    - W10A: [1]
+    - ST: [1]
+  - - SPL1
+    - W10A: [2]
+    - ST: [3]
+  - - J3: [2]
+    - W10B: [1]
+    - SYR: [1]
+  - - SPL1
+    - W10B: [2]
+    - SYR: [3]

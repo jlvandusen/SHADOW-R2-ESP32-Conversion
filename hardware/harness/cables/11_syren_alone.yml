@@ -1,0 +1,51 @@
+# W11 SyRen alone: carrier J4 -> SyRen 10/25/50 dome motor driver, packetized serial 9600 baud (address 129).
+# Used with the ZLAC8015D and hoverboard foot drives, which take the motor port (UART2) for themselves.
+#
+# Board side (tools/pcb/boards.py, carrier()):
+#   J4  XH2 JST-XH B2B-XH-A, "SYREN alone: 1 S1, 2 0V". Net SYREN_S1 = GPIO25 (software serial TX)
+#       -> 74AHCT125 4A/4Y (5 V buffered) -> R4 100R -> J4.1 (and J14.1 dupont in parallel). J4.2 = GND. Silk "SYREN".
+#
+# Device side: SyRen 10/25 signal terminal 0V, 5V, S1, S2; packetized serial on S1 with 0V
+#   (https://www.dimensionengineering.com/datasheets/SyRen10-25.pdf). Address 129 by DIP switch (VERIFY with
+#   Dimension Engineering's DIP switch wizard). 5V is a BEC output: leave it unconnected, never to the carrier 5 V.
+
+metadata:
+  title: "W11 SyRen alone: carrier J4 to SyRen (ZLAC / hoverboard builds)"
+  harness:
+    W11: {short: "SYREN SERIAL", link: ["CARRIER:J4", SYREN], system: [zlac, hoverboard], end_a: "CARRIER J4 SYREN", end_b: "SYREN S1 0V (DOME)"}
+
+connectors:
+  J4:
+    type: "JST XHP-2 housing, mates carrier J4 (SYREN)"
+    pn: JST XHP-2
+    pinlabels: ["S1", "0V"]
+    notes: "5 V buffered TX (GPIO25 soft serial), 9600 baud."
+    additional_components:
+      - type: JST XH crimp, 28-22 AWG
+        pn: JST SXH-001T-P0.6
+        qty_multiplier: populated
+  SYR:
+    type: SyRen 10/25/50
+    subtype: signal terminal
+    pinlabels: [S1, S2, 0V, 5V]
+    ignore_in_bom: true
+    notes: "DIP: packetized serial, address 129.\nS2 and 5V NOT connected (5V is a BEC output)."
+    additional_components:
+      - type: Ferrule 0.25 mm2 (24 AWG), insulated, 8 mm
+        pn: Phoenix AI 0,25-8 YE (3203037)
+        qty_multiplier: populated
+
+cables:
+  W11:
+    type: 2-core, twisted
+    gauge: 24 AWG
+    show_equiv: true
+    length: 1.0
+    colors: [YE, BK]
+    wirelabels: [S1, 0V]
+    notes: "Carrier on the body frame to the SyRen at the dome drive."
+
+connections:
+  - - J4: [1, 2]
+    - W11: [1, 2]
+    - SYR: [1, 3]

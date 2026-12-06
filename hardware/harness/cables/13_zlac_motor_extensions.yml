@@ -1,0 +1,103 @@
+# W20/W21 ZLAC8015D motor-lead extensions, left and right foot (ZLTECH ZLLG50ASM200 5 in hub motors).
+# Not a carrier cable, but every ZLAC droid needs them: the motor leads are 600 mm, which does not reach the body
+# (r2d2/motor_drives/docs/BUILD_GUIDE.md: "Extend them with 16 AWG for the phases").
+#
+# Device side: ZLTECH "ZLAC8015D Servo Driver Manual (Special for Hub Servo Motor) V1.01"
+#   (https://fabacademy.org/2025/labs/rwanda/students/reginald-itiseng/Final_Project/motor%20driver%20data%20sheets/ZLAC8015D_help.pdf)
+#   3.1.1 Power input port (one 5-way block per side, marked Left / Right on the case): 1 DC, 2 GND, 3 U, 4 V, 5 W.
+#   3.1.2 J2/J6 Feedback port, 2x6: 1 iA+, 2 iA-, 3 iB+, 4 iB- (encoder), 5 RTC+, 6 RTC- (temperature sensor),
+#         7 V, 8 W, 9 U (Hall), 10 GND, 11 VCC (output to encoder and HALL), 12 GND.
+#   Which of J2/J6 is the left channel is not stated in the manual: VERIFY against the case print (Left/Right).
+#   Motor-side connector types and wire colours of the ZLLG50ASM200 leads are not published (r2d2 BOM item 18:
+#   "ask ZLTECH for the connector types"): VERIFY and match U/V/W and the feedback pins by function, never by colour.
+#   A HALL fault (10 red flashes) means the Hall cable is unplugged or mis-wired (manual 3.5).
+#
+# The extensions are pin-for-pin: every pin at the driver end lands on the same-named pin at the motor end.
+# Lengths are editable defaults: driver in the lower body, motors in the outer feet.
+
+metadata:
+  title: "W20/W21 ZLAC8015D motor-lead extensions (left + right)"
+  harness:
+    W20L: {short: "L FOOT PHASES", link: [FOOT, MOTOR_L], system: [zlac], end_a: "ZLAC LEFT U V W", end_b: "LEFT MOTOR U V W"}
+    W21L: {short: "L FOOT FEEDBACK", link: [FOOT, MOTOR_L], system: [zlac], end_a: "ZLAC J2 FEEDBACK (L?)", end_b: "LEFT MOTOR ENC/HALL"}
+    W20R: {short: "R FOOT PHASES", link: [FOOT, MOTOR_R], system: [zlac], end_a: "ZLAC RIGHT U V W", end_b: "RIGHT MOTOR U V W"}
+    W21R: {short: "R FOOT FEEDBACK", link: [FOOT, MOTOR_R], system: [zlac], end_a: "ZLAC J6 FEEDBACK (R?)", end_b: "RIGHT MOTOR ENC/HALL"}
+
+templates:
+  - &zl_power
+    type: ZLAC8015D power port (one side)
+    subtype: screw terminal
+    pins: [1, 2, 3, 4, 5]
+    pinlabels: [DC, GND, U, V, W]
+    ignore_in_bom: true
+    notes: "DC/GND from W03 (power harness)."
+    additional_components:
+      - type: Ferrule 1.5 mm2 (16 AWG), insulated, 8 mm
+        qty_multiplier: populated
+  - &zl_fb
+    type: ZLAC8015D feedback port
+    subtype: 2x6 plug (VERIFY series)
+    pinlabels: [iA+, iA-, iB+, iB-, RTC+, RTC-, "Hall V", "Hall W", "Hall U", GND, VCC, GND]
+    notes: "Manual 3.1.2. J2/J6: which is Left - VERIFY."
+    additional_components:
+      - type: Crimp pin for ZLAC feedback plug (VERIFY series)
+        qty_multiplier: populated
+  - &m_ph
+    type: ZLLG50ASM200 phase lead
+    subtype: mating connector (VERIFY with ZLTECH)
+    pinlabels: [U, V, W]
+    notes: "Match by function, not colour."
+  - &m_fb
+    type: ZLLG50ASM200 feedback lead
+    subtype: mating connector (VERIFY with ZLTECH)
+    pinlabels: [iA+, iA-, iB+, iB-, RTC+, RTC-, "Hall V", "Hall W", "Hall U", GND, VCC, GND]
+  - &ph_cable
+    type: silicone wire, 3 cores, twisted
+    gauge: 16 AWG
+    show_equiv: true
+    length: 1.0
+    colors: [YE, GN, BU]
+    wirelabels: [U, V, W]
+  - &fb_cable
+    type: shielded multicore
+    gauge: 26 AWG
+    show_equiv: true
+    length: 1.0
+    wirecount: 12
+    color_code: DIN
+    shield: true
+    notes: "Encoder pairs iA+/iA- and iB+/iB- twisted. Shield to driver GND only."
+
+connectors:
+  ZPL: {<<: *zl_power, type: "ZLAC8015D power port LEFT"}
+  ZPR: {<<: *zl_power, type: "ZLAC8015D power port RIGHT"}
+  ZFL: {<<: *zl_fb, type: "ZLAC8015D J2 feedback (LEFT? VERIFY)"}
+  ZFR: {<<: *zl_fb, type: "ZLAC8015D J6 feedback (RIGHT? VERIFY)"}
+  MPL: {<<: *m_ph, type: "LEFT motor phase lead"}
+  MPR: {<<: *m_ph, type: "RIGHT motor phase lead"}
+  MFL: {<<: *m_fb, type: "LEFT motor feedback lead"}
+  MFR: {<<: *m_fb, type: "RIGHT motor feedback lead"}
+
+cables:
+  W20L: *ph_cable
+  W20R: *ph_cable
+  W21L: *fb_cable
+  W21R: *fb_cable
+
+connections:
+  - - ZPL: [3, 4, 5]
+    - W20L: [1, 2, 3]
+    - MPL: [1, 2, 3]
+  - - ZFL: [1-12]
+    - W21L: [1-12]
+    - MFL: [1-12]
+  - - ZFL: [10]
+    - W21L: [s]
+  - - ZPR: [3, 4, 5]
+    - W20R: [1, 2, 3]
+    - MPR: [1, 2, 3]
+  - - ZFR: [1-12]
+    - W21R: [1-12]
+    - MFR: [1-12]
+  - - ZFR: [10]
+    - W21R: [s]
