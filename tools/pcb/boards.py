@@ -108,7 +108,7 @@ W, H = 120.0, 100.0
 
 
 def carrier():
-    b = Board("SHADOW-ESP32-CARRIER", "SHADOW ESP32 carrier v1", ("rect", W, H), corner_holes(W, H, 4.0), "MountingHole_3.2mm_M3")
+    b = Board("SHADOW-ESP32-CARRIER", "SHADOW ESP32 carrier v1.1", ("rect", W, H), corner_holes(W, H, 4.0), "MountingHole_3.2mm_M3")
     b.manual = True   # hand placement: x, y = courtyard centre (mm), never moved by the generator
     a = b.add
     # ESP32 DevKitC, antenna end (pin 1) at the top edge; its USB plug points down into a low-parts zone
@@ -148,7 +148,9 @@ def carrier():
     a("R10", "R", "330R", 30, 69)
     a("R11", "R", "330R", 30, 72)
     # bottom edge: drive and MarcDuino connectors
-    a("J2", "TB3", "RS485 to ZLAC8015D: 1 A, 2 B, 3 GND", 18, 92, 180)
+    # v1.1: J2 moved to the right edge (rot 90 = wire entries face the edge, like J1/J18); v1 had it at
+    # (18, 92, 180) with its entries facing into the board and in the DevKit USB plug's path
+    a("J2", "TB3", "RS485 to ZLAC8015D: 1 A, 2 B, 3 GND", 113.5, 79, 90)
     a("J3", "XH3", "SABERTOOTH/SYREN S1 bus: 1 S1, 2 S1, 3 0V", 37, 94)
     a("J4", "XH2", "SYREN alone: 1 S1, 2 0V", 52, 94)
     a("J5", "XH3", "HOVERBOARD USART 3.3 V: 1 GND, 2 TX>board RX, 3 RX<board TX", 67, 94)
@@ -161,7 +163,8 @@ def carrier():
     a("J11", "HDR5", "SPARE: 3V3 GND IO15 IO34 IO35", 116, 60)
 
     # alternative connectors, wired in parallel: 2.54 mm dupont headers under each JST-XH, XH for RS485, 5 V out
-    a("J12", "XH3", "RS485 alt (JST-XH): 1 A, 2 B, 3 GND", 18, 80)
+    # v1.1: J12 beside J2, out of the USB plug's path (v1: 18, 80)
+    a("J12", "XH3", "RS485 alt (JST-XH): 1 A, 2 B, 3 GND", 101.5, 73, 90)
     a("J13", "HDR2", "ST/SYREN bus dupont: 1 S1, 2 0V", 37, 85.5, 90)
     a("J14", "HDR2", "SYREN alone dupont: 1 S1, 2 0V", 52, 85.5, 90)
     a("J15", "HDR3", "HOVERBOARD dupont: 1 GND, 2 TX, 3 RX", 67, 85.5, 90)
@@ -174,12 +177,17 @@ def carrier():
     b.keepouts = [(8.5, 0, 39.5, 4.3)]   # above the pin-1 row (pads at y 5.64)
     b.labels = [
         (24, 60.5, "ESP32 USB", 1.0),
-        (113.5, 7.5, "7-30V +", 1.0), (108, 23.5, "5V OUT", 1.0),
-        (31.5, 77.5, "RS485 A B GND", 1.0), (37, 81, "ST/SYREN", 1.0), (52, 81, "SYREN", 1.0),
+        (113.5, 8.2, "7-30V IN", 1.0), (108, 23.5, "5V OUT", 1.0),
+        # v1.1: polarity beside each screw (pad 1 = + is the lower screw on J1 and J18)
+        (106.9, 18.55, "+", 1.5), (106.9, 13.46, "-", 1.5), (106.9, 32.55, "+", 1.5), (106.9, 27.46, "-", 1.5),
+        # J2 pins, lowest first: A, B, GND; J12 label above it
+        (105.8, 84.08, "A", 1.0), (105.8, 79.0, "B", 1.0), (105.8, 73.92, "G", 1.0),
+        (113.5, 69.0, "RS485", 1.0), (101.5, 66.2, "485", 0.9),
+        (37, 81, "ST/SYREN", 1.0), (52, 81, "SYREN", 1.0),
         (67, 81, "HOVER", 1.0), (84, 81, "DOME MD", 1.0), (99, 81, "BODY MD", 1.0),
         (9.5, 59, "USB HOST", 1.0), (8.5, 80, "COIN", 0.9), (110, 44, "I2C", 1.0), (110, 60, "SPARE", 1.0),
         (76, 62, "RX: 485|HOV", 0.9), (93, 57, "TERM", 0.9),
-        (75, 70, "SHADOW ESP32 carrier v1", 1.5), (75, 73.5, "github.com/jlvandusen/SHADOW-R2-ESP32-Conversion", 0.8),
+        (75, 70, "SHADOW ESP32 carrier v1.1", 1.5), (75, 73.5, "github.com/jlvandusen/SHADOW-R2-ESP32-Conversion", 0.8),
     ]
     n = b.net
     # power

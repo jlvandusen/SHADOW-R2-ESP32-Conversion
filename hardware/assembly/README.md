@@ -128,7 +128,7 @@ Map: checklist step 8. Do this on every board before a DevKit goes near it.
 | b | 5 V buffered outputs | One at a time, each toggles every second: GPIO26 -> **J6 pin 1** (dome), GPIO27 -> **J7 pin 1** (body), GPIO22 -> **J3 pins 1+2** (Sabertooth/SyRen bus), GPIO25 -> **J4 pin 1** (SyRen alone). Meter to GND swings 0 V <-> 4.8-5.1 V. The dupont twins J16, J17, J13, J14 pin 1 show the same. |
 | c | Coin LEDs | GPIO2, 4, 32 blink J8 pins 1, 2, 3 (330R on board, pin 4 GND). LED fitted: blinks; meter open circuit: 0 <-> 3.3 V. |
 | d | UART loopback | **JP1 on 2-3** and a shunt across **J15 pins 2-3** (or a wire from J5 pin 2 to J5 pin 3). Sends 4 strings at 9600 and 115200 on GPIO22, reads them on GPIO21 through R5, the link, R6 and JP1. Automatic PASS when all 8 match. |
-| e | RS485 | DE/RE are tied, so the chip cannot hear itself; the test uses a meter on **J2 A (right) to B**: DE high + DI high = +1.5..+3.3 V; DE high + DI low = -1.5..-3.3 V; DE low = about 0 V with JP2 fitted. Optional part 2 with a USB-RS485 dongle (PC terminal 115200 8N1, A-A, B-B, GND-GND, **JP1 moved to 1-2**): the board sends "SHADOW carrier RS485 says hello 0123456789" with DE high, then listens 15 s with DE low and prints what you type. Put JP1 back on 2-3 after. |
+| e | RS485 | DE/RE are tied, so the chip cannot hear itself; the test uses a meter on **J2 A (lowest screw) to B**: DE high + DI high = +1.5..+3.3 V; DE high + DI low = -1.5..-3.3 V; DE low = about 0 V with JP2 fitted. Optional part 2 with a USB-RS485 dongle (PC terminal 115200 8N1, A-A, B-B, GND-GND, **JP1 moved to 1-2**): the board sends "SHADOW carrier RS485 says hello 0123456789" with DE high, then listens 15 s with DE low and prints what you type. Put JP1 back on 2-3 after. |
 | f | I2C scan | SDA GPIO13, SCL GPIO14 on J10. First checks neither line is stuck low, then scans. The carrier has no pull-ups: attach a breakout that has them. No module attached = SKIP. |
 | g | Summary | Table of PASS / FAIL / SKIP for the board. Photograph or copy it into your batch log with the board number and MAC. |
 
@@ -147,7 +147,7 @@ Map: checklist step 8. Do this on every board before a DevKit goes near it.
 | d | Garbled at 115200 only | Wrong resistor values at R5/R6 (both should be 100R / 1k), flux residue on J5/J15: clean with IPA. |
 | e | A-B stays ~0 V with DE high | GPIO33 socket pin; U4 pins 2/3; U4 has no 3.3 V (pin 8; the 3.3 V comes from the DevKit); A/B pins of U4 or D3 bridged to GND. |
 | e | A-B ~0 V with DE low but correct with DE high | Fine: that is the receive state. Without JP2 the bus floats; any reading is acceptable. |
-| e | Dongle sees nothing / garbage | A and B swapped (remember J2 is A-right); dongle baud; JP1 must be on 1-2 for the receive half. Garbage on every message start is a missing common GND. |
+| e | Dongle sees nothing / garbage | A and B swapped (J2: A is the lowest screw, marked A); dongle baud; JP1 must be on 1-2 for the receive half. Garbage on every message start is a missing common GND. |
 | f | "line stuck LOW" | Bridge on J10 pins 3/4 to GND; faulty module. |
 | f | No device with a module attached | SDA/SCL swapped (J10: 3V3, GND, SDA, SCL), module without pull-ups. |
 | any | Board fails after rework | Re-run from (a); a hot iron near the sockets can lift a pad: check continuity socket pin -> track. |

@@ -46,13 +46,12 @@
     "bottom": {
       "_x": "notch centres and widths in board x",
       "notches": [
-        {"c": 18.0, "w": 14.0, "for": "J2/J12 RS485"},
         {"c": 52.0, "w": 28.0, "for": "J3-J5 Sabertooth/SyRen/hoverboard"},
         {"c": 84.0, "w": 10.0, "for": "J6 dome MarcDuino"},
         {"c": 99.0, "w": 10.0, "for": "J7 body MarcDuino"}
       ],
       "labels": [
-        {"text": "MOTOR", "c": 38.0},
+        {"text": "MOTOR", "c": 52.0},
         {"text": "DOME", "c": 82.0},
         {"text": "BODY", "c": 102.0}
       ]
@@ -61,11 +60,13 @@
       "_y": "notch centres and widths in board y (down)",
       "notches": [
         {"c": 25.5, "w": 24.0, "for": "J1 power in + J18 5 V out"},
-        {"c": 53.0, "w": 16.0, "for": "J10 I2C / J11 spare"}
+        {"c": 53.0, "w": 16.0, "for": "J10 I2C / J11 spare"},
+        {"c": 76.0, "w": 16.0, "for": "J2/J12 RS485 (board v1.1: right edge)"}
       ],
       "labels": [
         {"text": "PWR", "c": 25.5},
-        {"text": "I2C", "c": 53.0}
+        {"text": "I2C", "c": 53.0},
+        {"text": "485", "c": 76.0}
       ]
     }
   },

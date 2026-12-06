@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-05T17:40:39",
+    "date": "2026-12-05T20:23:46",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -29,7 +29,7 @@
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/b1c504f1-ec79-4a89-991c-66006852c749",
+            "uuid_path": "/1e44fa0f-fd30-48cc-85f2-3716aaf0c19a",
             "violations": [
                 {
                     "description": "Pin not connected",
@@ -40,7 +40,7 @@
                                 "x": 0.3556,
                                 "y": 0.3048
                             },
-                            "uuid": "6a3b24fd-b914-4fbb-9f20-9fbfb37c9ec1"
+                            "uuid": "dce44ef5-5d7f-44d7-ac22-50e9459ddcb8"
                         }
                     ],
                     "severity": "error",
@@ -55,7 +55,7 @@
                                 "x": 0.3556,
                                 "y": 0.3302
                             },
-                            "uuid": "5c7f70cc-f8fd-4dbc-9b1f-dafece208b86"
+                            "uuid": "ae3c0e2b-60b1-4d1a-999d-34189447f9d3"
                         }
                     ],
                     "severity": "error",
@@ -70,7 +70,7 @@
                                 "x": 0.3556,
                                 "y": 0.3556
                             },
-                            "uuid": "71bda4d9-885c-445f-9dbf-10eced2fa159"
+                            "uuid": "8de072d7-8b69-4b93-a1cb-0c1ba768b29a"
                         }
                     ],
                     "severity": "error",
@@ -85,7 +85,7 @@
                                 "x": 0.3556,
                                 "y": 0.5842
                             },
-                            "uuid": "a814e550-2113-4279-ae5f-286eaec882be"
+                            "uuid": "fa68e7db-d81b-4a0f-af75-093a29ed1cfd"
                         }
                     ],
                     "severity": "error",
@@ -100,7 +100,7 @@
                                 "x": 0.3556,
                                 "y": 0.6604
                             },
-                            "uuid": "f0286c67-bbef-45b8-b407-1e443dcbed87"
+                            "uuid": "f3650097-4897-42a6-86ed-dd210c103d6c"
                         }
                     ],
                     "severity": "error",
@@ -115,7 +115,7 @@
                                 "x": 0.3556,
                                 "y": 0.6858
                             },
-                            "uuid": "6cd18787-472e-45d1-b22f-e20c28d372f6"
+                            "uuid": "36eef0ef-42c0-4d48-bef7-e25cd010c0fd"
                         }
                     ],
                     "severity": "error",
@@ -130,7 +130,7 @@
                                 "x": 0.3556,
                                 "y": 0.7112
                             },
-                            "uuid": "b63db8a5-7a56-4b0c-977d-3c689e434aaa"
+                            "uuid": "13869bef-344f-4aa0-9509-f90662764ee9"
                         }
                     ],
                     "severity": "error",
@@ -145,7 +145,7 @@
                                 "x": 0.6604,
                                 "y": 0.3556
                             },
-                            "uuid": "1c9aabe0-17b1-4653-a0c3-85c81ce82db3"
+                            "uuid": "6d04be0f-0555-435c-b08b-c3a90e8b0ab7"
                         }
                     ],
                     "severity": "error",
@@ -160,7 +160,7 @@
                                 "x": 0.6604,
                                 "y": 0.381
                             },
-                            "uuid": "13c2e514-9162-4b31-8cf7-5c3408154158"
+                            "uuid": "79a1be0c-df19-483a-ad88-2ad16417dd1f"
                         }
                     ],
                     "severity": "error",
@@ -175,7 +175,7 @@
                                 "x": 0.6604,
                                 "y": 0.5588
                             },
-                            "uuid": "540c4cb3-fc0b-46e4-8b09-a124326c822e"
+                            "uuid": "43888842-0bdb-4ab9-8206-b22c95b98a2b"
                         }
                     ],
                     "severity": "error",
@@ -190,7 +190,7 @@
                                 "x": 0.6604,
                                 "y": 0.6096
                             },
-                            "uuid": "e5fb71fa-a682-494a-a91f-5dd215b43b96"
+                            "uuid": "e23a6352-a253-4bfe-8a04-993fa384ca40"
                         }
                     ],
                     "severity": "error",
@@ -205,7 +205,7 @@
                                 "x": 0.6604,
                                 "y": 0.6858
                             },
-                            "uuid": "dd964c79-94ea-4f27-b529-9f606e7b950d"
+                            "uuid": "eefb259c-c6b7-42da-bbe3-e06f55302668"
                         }
                     ],
                     "severity": "error",
@@ -220,7 +220,7 @@
                                 "x": 0.6604,
                                 "y": 0.7112
                             },
-                            "uuid": "d967f1a3-5dbf-4ffd-84ab-6e22a904609d"
+                            "uuid": "1b10940e-c646-4294-bd58-215a10f2fb4f"
                         }
                     ],
                     "severity": "error",
@@ -235,7 +235,7 @@
                                 "x": 0.6604,
                                 "y": 0.7366
                             },
-                            "uuid": "d17867f8-bf25-467f-9afa-49b7ec7bd9ca"
+                            "uuid": "f6285760-e02f-460b-9ae7-e944e17f8994"
                         }
                     ],
                     "severity": "error",
@@ -250,7 +250,7 @@
                                 "x": 0.508,
                                 "y": 0.5334
                             },
-                            "uuid": "7cbd3315-27f5-45e1-83cc-58dab5fbd11d"
+                            "uuid": "abc00045-7c2e-4bfa-a3a0-349f9e6c06f1"
                         }
                     ],
                     "severity": "warning",
@@ -265,7 +265,7 @@
                                 "x": 0.508,
                                 "y": 0.5334
                             },
-                            "uuid": "7cbd3315-27f5-45e1-83cc-58dab5fbd11d"
+                            "uuid": "abc00045-7c2e-4bfa-a3a0-349f9e6c06f1"
                         }
                     ],
                     "severity": "warning",
@@ -280,7 +280,7 @@
                                 "x": 0.508,
                                 "y": 1.0668
                             },
-                            "uuid": "367bff13-5442-4cc6-9c85-948ec8c6eb01"
+                            "uuid": "75f4e297-c2ba-4b4f-882a-9c35a229321b"
                         }
                     ],
                     "severity": "warning",
@@ -295,7 +295,7 @@
                                 "x": 0.508,
                                 "y": 1.3716
                             },
-                            "uuid": "8b38e188-64e8-44d6-9f7b-cb34c71437db"
+                            "uuid": "c2079d88-4506-4ec3-be6c-9a0635f699da"
                         }
                     ],
                     "severity": "warning",
@@ -310,7 +310,7 @@
                                 "x": 0.508,
                                 "y": 1.8288
                             },
-                            "uuid": "ab362f36-a7bf-489e-9335-aea03a79194d"
+                            "uuid": "69341252-ef65-4078-95e5-979117db1828"
                         }
                     ],
                     "severity": "warning",
@@ -325,7 +325,7 @@
                                 "x": 0.508,
                                 "y": 2.1844
                             },
-                            "uuid": "eefa912b-7134-42f7-839e-50abbd48ca2a"
+                            "uuid": "86c987e1-5285-4225-a59a-28a7fb926264"
                         }
                     ],
                     "severity": "warning",
@@ -340,7 +340,7 @@
                                 "x": 0.508,
                                 "y": 2.54
                             },
-                            "uuid": "125df82d-9f71-494f-a00d-1f0bf512124a"
+                            "uuid": "5ed81e62-7622-4cb2-807a-c2edc41b90ec"
                         }
                     ],
                     "severity": "warning",
@@ -355,7 +355,7 @@
                                 "x": 0.508,
                                 "y": 2.8702
                             },
-                            "uuid": "af1e492f-4983-4ed8-8a2b-744a393d0caa"
+                            "uuid": "4330f2d8-68ed-43a7-b199-bb58c3069d6d"
                         }
                     ],
                     "severity": "warning",
@@ -370,7 +370,7 @@
                                 "x": 0.508,
                                 "y": 3.2004
                             },
-                            "uuid": "5ec4cb59-9c9a-49a4-b65e-30afb345134b"
+                            "uuid": "087ce225-d55a-4960-aab0-d90c7a83feea"
                         }
                     ],
                     "severity": "warning",
@@ -385,7 +385,7 @@
                                 "x": 0.508,
                                 "y": 3.683
                             },
-                            "uuid": "6c6ab6db-58e5-4b5f-a6a4-2fdada9be822"
+                            "uuid": "e22a8d5b-1e90-4389-8470-0fb6f5ea794c"
                         }
                     ],
                     "severity": "warning",
@@ -400,7 +400,7 @@
                                 "x": 0.508,
                                 "y": 4.0132
                             },
-                            "uuid": "60f0f00f-71ac-443f-8c07-5661299d02a7"
+                            "uuid": "2d133450-5bb1-4430-93b8-76968c868601"
                         }
                     ],
                     "severity": "warning",
@@ -415,7 +415,7 @@
                                 "x": 1.0668,
                                 "y": 0.3048
                             },
-                            "uuid": "a9b0750d-50a9-46b7-b1ce-0fa2e5fff0c8"
+                            "uuid": "2b5d0ee7-f466-4361-9f60-9eec4b875b01"
                         }
                     ],
                     "severity": "warning",
@@ -430,7 +430,7 @@
                                 "x": 1.0668,
                                 "y": 1.0668
                             },
-                            "uuid": "d8671c27-9c74-4bd0-99bb-0fa8fe533212"
+                            "uuid": "c372a9d0-f886-4e15-b6a0-07aaa2b07560"
                         }
                     ],
                     "severity": "warning",
@@ -445,7 +445,7 @@
                                 "x": 1.0668,
                                 "y": 1.3716
                             },
-                            "uuid": "a0aeaf9d-96e0-46ea-ab82-c2dd6807bae3"
+                            "uuid": "bdfdd79d-3e17-472f-8f63-bf8de6e57778"
                         }
                     ],
                     "severity": "warning",
@@ -460,7 +460,7 @@
                                 "x": 1.0668,
                                 "y": 1.8288
                             },
-                            "uuid": "21274426-0c45-4344-b4c9-638a7fc6a392"
+                            "uuid": "37a8fb82-8654-45c8-af59-ee5953057f0f"
                         }
                     ],
                     "severity": "warning",
@@ -475,7 +475,7 @@
                                 "x": 1.0668,
                                 "y": 2.1844
                             },
-                            "uuid": "9a615018-1799-4d81-a7e3-935999576bbe"
+                            "uuid": "f1fc40e6-45c4-4d3f-bf53-9ee7d6dc90a3"
                         }
                     ],
                     "severity": "warning",
@@ -490,7 +490,7 @@
                                 "x": 1.0668,
                                 "y": 2.54
                             },
-                            "uuid": "51eb0062-a8e6-4184-92be-cfdb33742c76"
+                            "uuid": "ce072c1c-74f6-493b-87ab-a4b8eb2c105e"
                         }
                     ],
                     "severity": "warning",
@@ -505,7 +505,7 @@
                                 "x": 1.0668,
                                 "y": 2.8702
                             },
-                            "uuid": "8461944d-6349-431c-a1fe-12ed69bbb9e6"
+                            "uuid": "13315642-a415-44e4-9c87-a1ccd65b620b"
                         }
                     ],
                     "severity": "warning",
@@ -520,7 +520,7 @@
                                 "x": 1.0668,
                                 "y": 3.2766
                             },
-                            "uuid": "2db7a07f-c004-4221-bb03-1817a1637a1b"
+                            "uuid": "22d438af-1882-462b-a420-00b3110e4081"
                         }
                     ],
                     "severity": "warning",
@@ -535,7 +535,7 @@
                                 "x": 1.0668,
                                 "y": 3.6576
                             },
-                            "uuid": "16abe9d3-2d30-4819-bba2-b6eaa0d6fe03"
+                            "uuid": "d0cf9cd7-dc67-4b85-8d72-86615ad65bd2"
                         }
                     ],
                     "severity": "warning",
@@ -550,7 +550,7 @@
                                 "x": 1.0668,
                                 "y": 4.0132
                             },
-                            "uuid": "f0803b3d-c94c-40f2-9a96-645b766c3d1d"
+                            "uuid": "f00401fe-a71d-4333-94ad-6f5e254b1e0a"
                         }
                     ],
                     "severity": "warning",
@@ -565,7 +565,7 @@
                                 "x": 1.6256,
                                 "y": 0.3048
                             },
-                            "uuid": "90a18667-f772-4423-925c-90ae5a21c612"
+                            "uuid": "cd776642-e09d-467e-a8f3-059a663f0b8c"
                         }
                     ],
                     "severity": "warning",
@@ -580,7 +580,7 @@
                                 "x": 1.6256,
                                 "y": 1.0668
                             },
-                            "uuid": "b12ed314-7453-45ee-b1db-fc1dc1efee32"
+                            "uuid": "2c0afa3b-b575-4210-a497-cc89c52bed5b"
                         }
                     ],
                     "severity": "warning",
@@ -595,7 +595,7 @@
                                 "x": 1.6256,
                                 "y": 1.4478
                             },
-                            "uuid": "7b817402-87ed-49a9-a456-23eea0f2a3f6"
+                            "uuid": "8b587599-e0c4-479d-9d86-262abd418e4d"
                         }
                     ],
                     "severity": "warning",
@@ -610,7 +610,7 @@
                                 "x": 1.6256,
                                 "y": 1.8288
                             },
-                            "uuid": "d82b7df0-f78c-410e-8662-1bc7a3e13ae1"
+                            "uuid": "59523699-09a6-496e-a99b-39229ce2e39d"
                         }
                     ],
                     "severity": "warning",
@@ -625,7 +625,7 @@
                                 "x": 1.6256,
                                 "y": 2.1844
                             },
-                            "uuid": "2611b18f-e602-4ca5-babc-2a6788e5a3dd"
+                            "uuid": "620d4fe2-12d6-47a1-a81f-032cff53e00c"
                         }
                     ],
                     "severity": "warning",
@@ -640,7 +640,7 @@
                                 "x": 1.6256,
                                 "y": 2.54
                             },
-                            "uuid": "84bbc2b0-6ad4-4a45-99c7-e20ea8bf090f"
+                            "uuid": "d934766a-4c81-4174-9cff-5093425b68d0"
                         }
                     ],
                     "severity": "warning",
@@ -655,7 +655,7 @@
                                 "x": 1.6256,
                                 "y": 2.8448
                             },
-                            "uuid": "ad2b696a-8118-43fb-aa0b-f61bb53e3277"
+                            "uuid": "678117a7-e5a3-421f-a4a2-2a817340b73a"
                         }
                     ],
                     "severity": "warning",
@@ -670,7 +670,7 @@
                                 "x": 1.6256,
                                 "y": 3.2258
                             },
-                            "uuid": "adb04d9d-cfa1-4fdf-9752-ea4dee1ec42c"
+                            "uuid": "624090dc-d89d-4413-97ff-9f1a878da42e"
                         }
                     ],
                     "severity": "warning",
@@ -685,7 +685,7 @@
                                 "x": 1.6256,
                                 "y": 3.6576
                             },
-                            "uuid": "0ee6e28f-fc0e-4f7c-8f7f-a01f562fd992"
+                            "uuid": "91a82ff2-fa4b-48f2-9689-7fd0bbf2f645"
                         }
                     ],
                     "severity": "warning",
@@ -700,7 +700,7 @@
                                 "x": 1.6256,
                                 "y": 4.0132
                             },
-                            "uuid": "51a58e4c-9175-43f2-b9e3-d811b95eb996"
+                            "uuid": "bf744964-7175-48d9-8acd-e2aa1f6bef4f"
                         }
                     ],
                     "severity": "warning",
@@ -715,7 +715,7 @@
                                 "x": 2.1844,
                                 "y": 0.3048
                             },
-                            "uuid": "d98c78cd-ce43-4dc8-8803-b5e123595ee0"
+                            "uuid": "1094bfbe-1e36-4f4c-827d-6d1b892f12ab"
                         }
                     ],
                     "severity": "warning",
@@ -730,7 +730,7 @@
                                 "x": 2.1844,
                                 "y": 1.0668
                             },
-                            "uuid": "59b0bdf7-4611-43e6-866b-4f444151b0ad"
+                            "uuid": "5032d76a-5bab-49a8-9609-24d5f12dd824"
                         }
                     ],
                     "severity": "warning",
@@ -745,7 +745,7 @@
                                 "x": 2.1844,
                                 "y": 1.3716
                             },
-                            "uuid": "23338caf-54d8-4067-944a-f5b34fb9cbb2"
+                            "uuid": "3955cf87-e1f2-4252-8288-b12e444a4d69"
                         }
                     ],
                     "severity": "warning",
@@ -760,7 +760,7 @@
                                 "x": 2.1844,
                                 "y": 1.8542
                             },
-                            "uuid": "44af745f-11e5-4907-9022-b5e1e362dd45"
+                            "uuid": "f26f862c-1b80-418d-be3a-d3c4c30693cf"
                         }
                     ],
                     "severity": "warning",
@@ -775,7 +775,7 @@
                                 "x": 2.1844,
                                 "y": 2.1844
                             },
-                            "uuid": "591dfc53-7273-4dac-9985-13e7bbef3b85"
+                            "uuid": "647cffdb-1eb1-4d9c-a38e-88ad7b9d3505"
                         }
                     ],
                     "severity": "warning",
@@ -790,7 +790,7 @@
                                 "x": 2.1844,
                                 "y": 2.54
                             },
-                            "uuid": "106a8881-b0bf-402e-969f-63482493d08a"
+                            "uuid": "dbcb8414-6f9c-4dd7-b077-7be8d6a82ff4"
                         }
                     ],
                     "severity": "warning",
@@ -805,7 +805,7 @@
                                 "x": 2.1844,
                                 "y": 2.8702
                             },
-                            "uuid": "752f6fe1-c7d9-4884-8301-403ca3cabde9"
+                            "uuid": "fd7459c2-39ee-4665-b1d4-9c70b43c2d14"
                         }
                     ],
                     "severity": "warning",
@@ -820,7 +820,7 @@
                                 "x": 2.1844,
                                 "y": 3.2258
                             },
-                            "uuid": "909d064f-1e82-4053-a5eb-3aab33b5e3f4"
+                            "uuid": "3f04e8a2-8a7d-4f0e-86d0-9f32656ef9ba"
                         }
                     ],
                     "severity": "warning",
@@ -835,7 +835,7 @@
                                 "x": 2.1844,
                                 "y": 3.683
                             },
-                            "uuid": "efedac31-552c-444e-ad33-7aaad1ccb752"
+                            "uuid": "d9533a82-cd81-4afb-adfd-726ae82a0c4e"
                         }
                     ],
                     "severity": "warning",
@@ -850,7 +850,7 @@
                                 "x": 2.7432,
                                 "y": 0.3048
                             },
-                            "uuid": "81db2212-a08a-4098-9f8e-ee3847fed760"
+                            "uuid": "85ea14ab-f612-42dd-a7b5-b5066313d86b"
                         }
                     ],
                     "severity": "warning",
@@ -865,7 +865,7 @@
                                 "x": 2.7432,
                                 "y": 1.0668
                             },
-                            "uuid": "6e5f55f1-c839-41e3-b485-b4b9228f4942"
+                            "uuid": "250fedca-ab3c-42dc-8663-abe642e35f6e"
                         }
                     ],
                     "severity": "warning",
@@ -880,7 +880,7 @@
                                 "x": 2.7432,
                                 "y": 1.3716
                             },
-                            "uuid": "d514fbb2-20de-4ccc-ae8a-d0c7c4699f81"
+                            "uuid": "27bbe5cb-66b5-4456-b6fa-4bf2f4dda0f1"
                         }
                     ],
                     "severity": "warning",
@@ -895,7 +895,7 @@
                                 "x": 2.7432,
                                 "y": 1.8288
                             },
-                            "uuid": "525f270c-a2ed-47e9-b955-4c577ce50620"
+                            "uuid": "c2cd070b-ccd7-40a3-864c-a9e56cccdf4f"
                         }
                     ],
                     "severity": "warning",
@@ -910,7 +910,7 @@
                                 "x": 2.7432,
                                 "y": 2.2098
                             },
-                            "uuid": "386a8350-69ab-424b-85af-9eca55d22e67"
+                            "uuid": "022d3644-d7fb-4df8-9511-e362b5eead89"
                         }
                     ],
                     "severity": "warning",
@@ -925,7 +925,7 @@
                                 "x": 2.7432,
                                 "y": 2.54
                             },
-                            "uuid": "fb0f10af-81df-43f2-af77-3771b283a40d"
+                            "uuid": "cb8bba15-4006-4840-a1c9-2c9da46ced81"
                         }
                     ],
                     "severity": "warning",
@@ -940,7 +940,7 @@
                                 "x": 2.7432,
                                 "y": 2.8448
                             },
-                            "uuid": "ff1d5125-67c9-4ef6-84af-3a75820e7a79"
+                            "uuid": "9d9f621b-340f-4dcb-97e1-b5587a42c1a4"
                         }
                     ],
                     "severity": "warning",
@@ -955,7 +955,7 @@
                                 "x": 2.7432,
                                 "y": 3.2512
                             },
-                            "uuid": "e15fd5ea-a59b-43a4-bbb3-591ccc204d4a"
+                            "uuid": "69f68c29-eb9d-4c35-a1e2-e2b9ddd60fd8"
                         }
                     ],
                     "severity": "warning",
@@ -970,7 +970,7 @@
                                 "x": 2.7432,
                                 "y": 3.6576
                             },
-                            "uuid": "600b5252-06db-4929-8ad7-b355446fc7de"
+                            "uuid": "bd25a06d-eee6-454b-a57a-c7966011bbb3"
                         }
                     ],
                     "severity": "warning",

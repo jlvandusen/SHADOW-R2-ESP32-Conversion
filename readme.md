@@ -21,8 +21,7 @@ assembly, power-up tests, firmware and bring-up. Open it in a browser.
 **Power input:** J1 takes 7–30 V. The input TVS conducts above 33 V, so do not feed it from a 36 V hoverboard pack or a
 48 V pack; use a 24 V pack or a separate step-down converter.
 
-**Board v1 notes** (full list: [hardware/WHEN_BOARDS_ARRIVE.md](hardware/WHEN_BOARDS_ARRIVE.md)): J1 and J18 have + on the lower screw (the "+" silkscreen sits beside GND). J2's wire openings face
-into the board, so wire J2 before plugging J12, or use J12. The ESP32's USB plug runs toward J2: use an up-angled cable.
+**Board revisions:** this branch is **v1.1**: J2 and J12 moved to the right edge with their wire entries facing out, the USB plug path is clear, and + / − / A B G are printed beside the terminals. See [hardware/pcb/CHANGES.md](hardware/pcb/CHANGES.md). The boards ordered on 2026-12-05 are **v1** (tag `carrier-v1`): read [hardware/WHEN_BOARDS_ARRIVE.md](hardware/WHEN_BOARDS_ARRIVE.md) for them.
 
 ## Choosing the drive hardware
 
