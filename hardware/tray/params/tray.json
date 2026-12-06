@@ -1,0 +1,122 @@
+{
+  "_units": "mm. Tray frame: X = board x (right), Y = -board y (the board's top edge is Y=0, its bottom edge Y=-100), Z up from the bed.",
+  "board_geom": "board_geom.json",
+
+  "base": {
+    "thickness": 3.0,
+    "margin_left": 8.0,
+    "margin_back": 8.0,
+    "_margin_front_right": "the front (bottom-edge) and right margins come from the comb: board edge + comb.gap + comb.thickness + comb.outer_margin",
+    "corner_radius": 6.0
+  },
+
+  "standoff": {
+    "height": 8.0,
+    "_height": "base top to board underside: the THT lead clearance under the board",
+    "diameter": 9.0,
+    "insert_hole_d": 4.0,
+    "insert_hole_depth": 6.0,
+    "screw_relief_d": 3.2,
+    "screw_relief_depth": 2.0,
+    "_screw": "M3 x 6 or M3 x 8 pan/cap screw from the top: board 1.6 + insert 6 + relief 2 allows up to 9.6 mm under the head",
+    "fillet_r": 1.5
+  },
+
+  "lip": {
+    "enabled": true,
+    "height": 5.0,
+    "thickness": 2.4,
+    "gap": 1.5,
+    "_where": "back (top/antenna edge) and left edges only; stays under the board (top at Z = base + height, board underside at base + standoff.height)"
+  },
+
+  "comb": {
+    "gap": 18.0,
+    "_gap": "finger room: board edge to the comb's inner face. JST-XH courtyards end 2.6 mm inside the edge, so 20.6 mm from plug body to comb",
+    "thickness": 3.0,
+    "height": 16.0,
+    "_height": "above the base top; top at Z 19, about 6 mm above the board's top face (Z 12.6)",
+    "outer_margin": 10.0,
+    "_outer_margin": "comb outer face to plate edge: room for the embossed labels",
+    "notch_depth": 6.0,
+    "tie_slot_w": 5.5,
+    "tie_slot_h": 2.6,
+    "_tie_slot": "zip-tie tunnel through the comb at its foot, one under each notch, for ties up to 4.8 mm wide",
+    "end_pad": 6.0,
+    "bottom": {
+      "_x": "notch centres and widths in board x",
+      "notches": [
+        {"c": 18.0, "w": 14.0, "for": "J2/J12 RS485"},
+        {"c": 52.0, "w": 28.0, "for": "J3-J5 Sabertooth/SyRen/hoverboard"},
+        {"c": 84.0, "w": 10.0, "for": "J6 dome MarcDuino"},
+        {"c": 99.0, "w": 10.0, "for": "J7 body MarcDuino"}
+      ],
+      "labels": [
+        {"text": "MOTOR", "c": 38.0},
+        {"text": "DOME", "c": 82.0},
+        {"text": "BODY", "c": 102.0}
+      ]
+    },
+    "right": {
+      "_y": "notch centres and widths in board y (down)",
+      "notches": [
+        {"c": 25.5, "w": 24.0, "for": "J1 power in + J18 5 V out"},
+        {"c": 53.0, "w": 16.0, "for": "J10 I2C / J11 spare"}
+      ],
+      "labels": [
+        {"text": "PWR", "c": 25.5},
+        {"text": "I2C", "c": 53.0}
+      ]
+    }
+  },
+
+  "labels": {
+    "enabled": true,
+    "height": 0.6,
+    "font_size": 5.0,
+    "font": "Arial",
+    "_style": "raised text on the base top outside the comb (flat, prints without supports)"
+  },
+
+  "mount": {
+    "_mounting": "slots through the base for M3/M4 screws into the droid frame, and zip-tie slot pairs; adapt pitch/offset to your frame",
+    "slot_width": 4.5,
+    "slot_length": 12.0,
+    "pitch_x": 25.0,
+    "pitch_y": 25.0,
+    "origin_x": 60.0,
+    "origin_y": -50.0,
+    "edge_keep": 6.0,
+    "standoff_keep": 4.0,
+    "comb_keep": 4.0,
+    "tie_slot": [5.5, 2.8],
+    "tie_pair_spacing": 12.0,
+    "tie_pitch": 30.0,
+    "_tie": "zip-tie slot pairs along the left and back plate edges, inset from the edge by edge_keep"
+  },
+
+  "placeholder": {
+    "_note": "not printed; used for the assembly render and the interference check",
+    "devkit_socket_h": 8.5,
+    "devkit_pin_plastic": 2.5,
+    "devkit_pcb": [28.0, 55.0, 1.6],
+    "devkit_module": [18.0, 25.5, 3.2],
+    "devkit_usb": [8.0, 6.0, 3.0],
+    "usb_plug": [12.0, 8.0, 40.0],
+    "_usb_plug": "W x H x length of a micro-USB/USB-C plug plus cable stub, straight out of the DevKit along +board y",
+    "lead_below": 2.5,
+    "plug_zone_h": 25.0,
+    "_plug_zone": "vertical JST-XH and dupont plugs: courtyard extruded this high above the board (plug + wire bend)",
+    "finger_zone": 15.0,
+    "_finger_zone": "fingers beside a plug: the zone in front of the bottom connector row and right terminals, this deep outward",
+    "wire_entry_len": 15.0,
+    "screwdriver_h": 40.0,
+    "smd_height": 2.0,
+    "fallback_height": 10.0
+  },
+
+  "render": {
+    "tolerance": 0.05,
+    "angular_tolerance": 0.2
+  }
+}

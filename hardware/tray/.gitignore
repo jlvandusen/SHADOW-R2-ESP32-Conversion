@@ -1,0 +1,5 @@
+# local CadQuery venv
+.venv/
+# 14 MB: tray + board placeholder with the KiCad 3D models; regenerate with build_tray.py
+out/carrier_assembly.step
+out/_render/
