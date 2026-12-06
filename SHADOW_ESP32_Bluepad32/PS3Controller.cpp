@@ -68,98 +68,13 @@ void PS3Controller::handleJoysticks() {
 }
 
 void PS3Controller::handleButtons() {
-  btnUpClick = btnDownClick = btnLeftClick = btnRightClick = false;
-  btnCircleClick = btnCrossClick = btnPSClick = false;
-
-  btnUp     = _ps3->getButtonPress(UP);
-  btnDown   = _ps3->getButtonPress(DOWN);
-  btnLeft   = _ps3->getButtonPress(LEFT);
-  btnRight  = _ps3->getButtonPress(RIGHT);
-  btnCircle = _ps3->getButtonPress(CIRCLE);
-  btnCross  = _ps3->getButtonPress(CROSS);
-  btnL1     = _ps3->getButtonPress(L1);
-  btnL2     = _ps3->getButtonPress(L2);
-  btnPS     = _ps3->getButtonPress(PS);
-
-  btnUpClick     = _ps3->getButtonClick(UP);
-  btnDownClick   = _ps3->getButtonClick(DOWN);
-  btnLeftClick   = _ps3->getButtonClick(LEFT);
-  btnRightClick  = _ps3->getButtonClick(RIGHT);
-  btnCircleClick = _ps3->getButtonClick(CIRCLE);
-  btnCrossClick  = _ps3->getButtonClick(CROSS);
-  btnPSClick     = _ps3->getButtonClick(PS);
-
-  // Full original SHADOW button logic
-  if (btnUpClick) {
-    domeMarcDuino.buttonPush(btnUP_type, btnUP_MD_func, btnUP_cust_MP3_num, btnUP_cust_LD_type, btnUP_cust_panel,
-                             btnUP_use_DP1, btnUP_DP1_open_start_delay, btnUP_DP1_stay_open_time,
-                             btnUP_use_DP2, btnUP_DP2_open_start_delay, btnUP_DP2_stay_open_time,
-                             btnUP_use_DP3, btnUP_DP3_open_start_delay, btnUP_DP3_stay_open_time,
-                             btnUP_use_DP4, btnUP_DP4_open_start_delay, btnUP_DP4_stay_open_time,
-                             btnUP_use_DP5, btnUP_DP5_open_start_delay, btnUP_DP5_stay_open_time,
-                             btnUP_use_DP6, btnUP_DP6_open_start_delay, btnUP_DP6_stay_open_time,
-                             btnUP_use_DP7, btnUP_DP7_open_start_delay, btnUP_DP7_stay_open_time,
-                             btnUP_use_DP8, btnUP_DP8_open_start_delay, btnUP_DP8_stay_open_time,
-                             btnUP_use_DP9, btnUP_DP9_open_start_delay, btnUP_DP9_stay_open_time,
-                             btnUP_use_DP10, btnUP_DP10_open_start_delay, btnUP_DP10_stay_open_time);
+  // Buttons go through the button -> MarcDuino map (Settings.h; defaults in Config.cpp, edit with "map" in the
+  // serial menu). Each button's click flag is read once per pass, as the old per-button code did.
+  static const ButtonEnum kButtons[PB_COUNT] = {UP, DOWN, LEFT, RIGHT, CROSS, CIRCLE, L1, L2, PS};
+  uint16_t held = 0, clicked = 0;
+  for (uint8_t b = 0; b < PB_COUNT; b++) {
+    if (_ps3->getButtonPress(kButtons[b])) held |= PBIT(b);
+    if (_ps3->getButtonClick(kButtons[b])) clicked |= PBIT(b);
   }
-
-  if (btnLeftClick) domeMarcDuino.buttonPush(btnLeft_type, btnLeft_MD_func);
-  if (btnRightClick) domeMarcDuino.buttonPush(btnRight_type, btnRight_MD_func, btnRight_cust_MP3_num);
-  if (btnDownClick) domeMarcDuino.buttonPush(btnDown_type, btnDown_MD_func);
-
-  if (btnL2) {
-    if (btnUpClick) domeMarcDuino.buttonPush(btnUP_L2_type, btnUP_L2_MD_func, btnUP_L2_cust_MP3_num);
-    if (btnLeftClick) domeMarcDuino.buttonPush(btnLeft_L2_type, btnLeft_L2_MD_func);
-    if (btnRightClick) domeMarcDuino.buttonPush(btnRight_L2_type, btnRight_L2_MD_func);
-    if (btnDownClick) domeMarcDuino.buttonPush(btnDown_L2_type, btnDown_L2_MD_func, btnDown_L2_cust_MP3_num);
-  }
-
-  if (btnCircle) {
-    if (btnUpClick) domeMarcDuino.buttonPush(btnUP_CIRCLE_type, btnUP_CIRCLE_MD_func);
-    if (btnLeftClick) domeMarcDuino.buttonPush(btnLeft_CIRCLE_type, btnLeft_CIRCLE_MD_func);
-    if (btnRightClick) domeMarcDuino.buttonPush(btnRight_CIRCLE_type, btnRight_CIRCLE_MD_func);
-    if (btnDownClick) domeMarcDuino.buttonPush(btnDown_CIRCLE_type, btnDown_CIRCLE_MD_func);
-  }
-
-  if (btnPSClick) {
-    if (btnUp) domeMarcDuino.buttonPush(btnUP_PS_type, btnUP_PS_MD_func, btnUP_PS_cust_MP3_num);
-    if (btnLeft) domeMarcDuino.buttonPush(btnLeft_PS_type, btnLeft_PS_MD_func, btnLeft_PS_cust_MP3_num);
-    if (btnRight) domeMarcDuino.buttonPush(btnRight_PS_type, btnRight_PS_MD_func, btnRight_PS_cust_MP3_num);
-    if (btnDown) domeMarcDuino.buttonPush(btnDown_PS_type, btnDown_PS_MD_func, btnDown_PS_cust_MP3_num);
-  }
-
-  if (btnL1) {
-    if (btnUpClick) domeMarcDuino.buttonPush(btnUP_L1_type, btnUP_L1_MD_func);
-    if (btnLeftClick) domeMarcDuino.buttonPush(btnLeft_L1_type, btnLeft_L1_MD_func, btnLeft_L1_cust_MP3_num);
-    if (btnRightClick) domeMarcDuino.buttonPush(btnRight_L1_type, btnRight_L1_MD_func, btnRight_L1_cust_MP3_num);
-    if (btnDownClick) domeMarcDuino.buttonPush(btnDown_L1_type, btnDown_L1_MD_func, btnDown_L1_cust_MP3_num);
-  }
-
-  if (btnCrossClick) {
-    if (btnL1) {
-      domeMarcDuino.buttonPush(btnCross_L1_type, btnCross_L1_MD_func);
-    } else {
-      bodyMarcDuino.buttonPush(btnCross_type, btnCross_MD_func);
-    }
-  }
-
-  if (btnCircleClick) {
-    if (btnL1) {
-      domeMarcDuino.buttonPush(btnCircle_L1_type, btnCircle_L1_MD_func);
-    } else if (btnL2) {
-      domeMarcDuino.buttonPush(btnCircle_L2_type, btnCircle_L2_MD_func);
-    } else {
-      bodyMarcDuino.buttonPush(btnCircle_type, btnCircle_MD_func);
-    }
-  }
-
-  if (btnL1 && btnL2) {
-    if (btnUpClick) domeMarcDuino.buttonPush(btnUP_L1_L2_type, btnUP_L1_L2_MD_func, btnUP_L1_L2_cust_MP3_num);
-    if (btnRightClick) domeMarcDuino.buttonPush(btnRight_L1_L2_type, btnRight_L1_L2_MD_func, btnRight_L1_L2_cust_MP3_num);
-    if (btnDownClick) domeMarcDuino.buttonPush(btnDown_L1_L2_type, btnDown_L1_L2_MD_func, btnDown_L1_L2_cust_MP3_num);
-    if (btnLeftClick) domeMarcDuino.buttonPush(btnLeft_L1_L2_type, btnLeft_L1_L2_MD_func, btnLeft_L1_L2_cust_MP3_num);
-    if (btnCrossClick) domeMarcDuino.buttonPush(btnCross_L1_L2_type, btnCross_L1_L2_MD_func, btnCross_L1_L2_cust_MP3_num);
-    if (btnCircleClick) bodyMarcDuino.buttonPush(btnCircle_L1_L2_type, btnCircle_L1_L2_MD_func);
-  }
+  buttonMapDispatch(clicked, held);
 }

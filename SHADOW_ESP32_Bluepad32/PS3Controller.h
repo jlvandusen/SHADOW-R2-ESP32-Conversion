@@ -21,12 +21,6 @@ private:
   void handleJoysticks();
   void handleButtons();
 
-  bool btnUp = false, btnDown = false, btnLeft = false, btnRight = false;
-  bool btnCircle = false, btnCross = false;
-  bool btnL1 = false, btnL2 = false, btnPS = false;
-
-  bool btnUpClick = false, btnDownClick = false, btnLeftClick = false, btnRightClick = false;
-  bool btnCircleClick = false, btnCrossClick = false, btnPSClick = false;
 };
 
 #endif

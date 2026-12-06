@@ -14,9 +14,14 @@
 #include "Config.h"
 #include "DriveController.h"
 #include "MarcDuinoController.h"
+#include "SettingsMenu.h"
+
+// Settings (drive type, speeds, button map) can be changed at runtime from the USB serial menu (115200, "help")
+// and are kept in NVS; docs/SETTINGS.md. With padUsesShadowMap on, the pad's buttons run the classic SHADOW
+// button -> MarcDuino map instead of the stub actions below.
 
 // Drive and MarcDuino hardware: foot drive (Sabertooth / ZLAC8015D / hoverboard) and dome drive (SyRen)
-// are chosen in Config.h, with the pin map.
+// default to the Config.h defines (pin map there too) and can be switched from the serial menu ("drive", "dome").
 DriveController driveController;
 MarcDuinoController domeMarcDuino(false);   // Dome board
 MarcDuinoController bodyMarcDuino(true);    // Body board
@@ -124,11 +129,30 @@ struct BtnState {
   uint32_t buttons_prev = 0;   // face / shoulder / stick-press bitmask
   uint8_t  dpad_prev    = 0;   // DPAD 0x00/0x01/0x02/0x04/0x08 (+ combos)
   uint8_t  misc_prev    = 0;   // HOME/OPTIONS/SHARE bitmask
+  uint16_t map_prev     = 0;   // PBIT mask for the button map (padUsesShadowMap)
 };
 BtnState g_state[BP32_MAX_GAMEPADS];
 
 static inline bool rising(uint32_t now, uint32_t prev, uint32_t mask) { return ((now & mask) && !(prev & mask)); }
 static inline bool falling(uint32_t now, uint32_t prev, uint32_t mask){ return (!(now & mask) && (prev & mask)); }
+
+// Pad buttons as the PS3 Navigation buttons the button map uses: D-pad, A = Cross, B = Circle, L1, L2 (brake past
+// the same threshold as the turbo), Home = PS.
+static uint16_t padShadowButtons(ControllerPtr pad) {
+  uint16_t h = 0;
+  uint8_t d = pad->dpad();
+  if (d & 0x01) h |= PBIT(PB_UP);
+  if (d & 0x02) h |= PBIT(PB_RIGHT);
+  if (d & 0x04) h |= PBIT(PB_DOWN);
+  if (d & 0x08) h |= PBIT(PB_LEFT);
+  uint32_t b = pad->buttons();
+  if (b & 0x0001) h |= PBIT(PB_CROSS);
+  if (b & 0x0002) h |= PBIT(PB_CIRCLE);
+  if (b & 0x0010) h |= PBIT(PB_L1);
+  if (pad->brake() > 128) h |= PBIT(PB_L2);
+  if (pad->miscButtons() & 0x01) h |= PBIT(PB_PS);
+  return h;
+}
 
 // ---------- Bluepad32 callbacks ----------
 void onConnectedController(ControllerPtr ctl) {
@@ -179,6 +203,13 @@ void processGamepad(ControllerPtr pad) {
   uint8_t  dpad_now    = pad->dpad();        // 0x01=UP, 0x02=RIGHT, 0x04=DOWN, 0x08=LEFT (+ combos)
   uint8_t  misc_now    = pad->miscButtons(); // HOME / OPTIONS / SHARE
 
+  if (settings.padUsesShadowMap) {
+    // ---- classic SHADOW button -> MarcDuino map ----
+    uint16_t held = padShadowButtons(pad);
+    uint16_t clicked = held & ~g_state[idx].map_prev;
+    g_state[idx].map_prev = held;
+    buttonMapDispatch(clicked, held);
+  } else {
   // ---- FACE BUTTONS (A/B/X/Y) ----
   const uint32_t MASK_A = 0x0001;
   const uint32_t MASK_B = 0x0002;
@@ -230,6 +261,8 @@ void processGamepad(ControllerPtr pad) {
   if ( (misc_now & MISC_OPTIONS) && !(g_state[idx].misc_prev & MISC_OPTIONS) ) shadow_run_action(ACT_PANEL_OPEN,  pad);
   if ( (misc_now & MISC_SHARE)   && !(g_state[idx].misc_prev & MISC_SHARE) )   shadow_run_action(ACT_PANEL_CLOSE, pad);
 
+  }  // legacy stub actions
+
   // ---- Optional cosmetics (LED color & player LEDs) ----
   static int colorIdx = 0;
   if (pad->a()) { // while held: rotate color (example)
@@ -251,7 +284,9 @@ void processGamepad(ControllerPtr pad) {
 
 // ---------- Setup / Loop ----------
 void setup() {
+  Serial.setRxBufferSize(1024);   // room for an "import" line while the loop is busy
   Serial.begin(115200);
+  settingsBegin();                // Config.cpp defaults, then anything saved from the serial menu
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
 
@@ -259,9 +294,8 @@ void setup() {
 
   driveController.init();
   domeMarcDuino.init();
-#ifdef MD_BODY_CONNECTED
-  bodyMarcDuino.init();
-#endif
+  if (settings.mdBodyConnected) bodyMarcDuino.init();
+  settingsMenuBegin();
 
   // Mandatory Bluepad32 init + allow new connections
   BP32.setup(&onConnectedController, &onDisconnectedController);
@@ -288,9 +322,8 @@ void loop() {
   }
   driveController.update();        // ramping + motor commands every motorSerialLatency ms
   domeMarcDuino.runCustomSequences();
-#ifdef MD_BODY_CONNECTED
-  bodyMarcDuino.runCustomSequences();
-#endif
+  if (settings.mdBodyConnected) bodyMarcDuino.runCustomSequences();
+  settingsMenuTask();              // serial settings menu (non-blocking)
   digitalWrite(LED_PIN, anyConnected ? HIGH : LOW); // “connected” indicator
   delay(10);
 }

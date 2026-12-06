@@ -52,6 +52,24 @@ Classic SHADOW sends stick-forward as a negative speed, and Sabertooth droids ar
 hoverboard backends flip it, so stick-forward drives forward. Set the invert options on the bench, with the droid
 on blocks.
 
+## Changing settings without recompiling (serial menu)
+
+Every backend is compiled into one binary. The `FOOT_DRIVE_*` / `DOME_DRIVE_*` defines and the values in
+`Config.cpp` are only the **defaults**. Open the serial monitor at 115200 and type `help`. The menu can:
+
+- `show` the settings and `set <name> <value>`, then `save` them to NVS. They survive a power cycle. `load` reloads
+  the saved copy and `defaults` returns to `Config.cpp`.
+- Switch the drive: `drive sabertooth|zlac|hoverboard|none` and `dome syren|none`. Both are saved, and the new drive
+  is used after `reboot`.
+- Do the common bench jobs quickly: `invert left|right` (ZLAC wheel), `maxrpm 150`, `invert turn`.
+- Edit the button -> MarcDuino map with `map list` and `map set <i> act=mp3 val=205`. The classic `btnXXX_*`
+  variables are now the table `kDefaultButtonMap` in `Config.cpp`, with the same behaviour.
+- `export` / `import` the settings and the map as one JSON line, to keep each droid's config in git.
+
+The drive loop keeps running while you type. Any change that affects the motors stops them for one second first.
+A board with nothing saved behaves exactly as `Config.cpp` says. The full list of settings, units and ranges, the
+map format and bench checks are in [docs/SETTINGS.md](docs/SETTINGS.md).
+
 ## Pin map (ESP32-WROOM-32 / HUZZAH32)
 
 The pins are kept clear of the USB Host Shield (SPI SCK 18, MISO 19, MOSI 23, SS 5, INT 17), the flash pins (6–11),
