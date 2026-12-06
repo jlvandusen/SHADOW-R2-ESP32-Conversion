@@ -1,0 +1,2963 @@
+{
+ "source": "hardware/pcb/SHADOW-ESP32-CARRIER/SHADOW-ESP32-CARRIER.kicad_pcb",
+ "board": {
+  "x0": 0.0,
+  "y0": 0.0,
+  "w": 120.0,
+  "h": 100.0,
+  "thickness": 1.6
+ },
+ "holes": [
+  {
+   "ref": "H1",
+   "x": 4.0,
+   "y": 4.0
+  },
+  {
+   "ref": "H2",
+   "x": 116.0,
+   "y": 4.0
+  },
+  {
+   "ref": "H3",
+   "x": 116.0,
+   "y": 96.0
+  },
+  {
+   "ref": "H4",
+   "x": 4.0,
+   "y": 96.0
+  }
+ ],
+ "footprints": [
+  {
+   "ref": "C1",
+   "lib": "CP_Radial_D8.0mm_P3.50mm",
+   "value": "100 uF 50 V",
+   "x": 77.251,
+   "y": 12.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    74.704,
+    7.704,
+    83.296,
+    16.296
+   ],
+   "bbox": [
+    74.532,
+    7.725,
+    83.276,
+    16.275
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D8.0mm_P3.50mm.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "C2",
+   "lib": "C_1206_3216Metric",
+   "value": "10 uF 50 V X7R",
+   "x": 79.0,
+   "y": 21.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    76.655,
+    19.805,
+    81.345,
+    22.195
+   ],
+   "bbox": [
+    76.675,
+    19.825,
+    81.325,
+    22.175
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "C3",
+   "lib": "C_1206_3216Metric",
+   "value": "10 uF 16 V X7R",
+   "x": 58.0,
+   "y": 20.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    55.655,
+    18.805,
+    60.345,
+    21.195
+   ],
+   "bbox": [
+    55.675,
+    18.825,
+    60.325,
+    21.175
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "C4",
+   "lib": "CP_Radial_D6.3mm_P2.50mm",
+   "value": "100 uF 16 V",
+   "x": 65.749,
+   "y": 21.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    63.556,
+    17.553,
+    70.444,
+    24.447
+   ],
+   "bbox": [
+    63.439,
+    17.575,
+    70.424,
+    24.425
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D6.3mm_P2.50mm.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "C5",
+   "lib": "C_0805_2012Metric",
+   "value": "100 nF",
+   "x": 62.0,
+   "y": 48.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    60.255,
+    46.975,
+    63.745,
+    49.025
+   ],
+   "bbox": [
+    60.275,
+    46.995,
+    63.725,
+    49.005
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "C6",
+   "lib": "C_0805_2012Metric",
+   "value": "100 nF",
+   "x": 82.0,
+   "y": 46.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    80.255,
+    44.975,
+    83.745,
+    47.025
+   ],
+   "bbox": [
+    80.275,
+    44.995,
+    83.725,
+    47.005
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "D1",
+   "lib": "D_SMA",
+   "value": "SS34 reverse-polarity",
+   "x": 91.0,
+   "y": 14.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    87.455,
+    12.205,
+    94.545,
+    15.795
+   ],
+   "bbox": [
+    87.43,
+    12.225,
+    94.525,
+    15.775
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "D2",
+   "lib": "D_SMB",
+   "value": "SMBJ33A input TVS",
+   "x": 91.0,
+   "y": 21.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    87.305,
+    18.705,
+    94.695,
+    23.295
+   ],
+   "bbox": [
+    87.28,
+    18.725,
+    94.675,
+    23.275
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMB.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "D3",
+   "lib": "SOT-23",
+   "value": "SM712 RS485 TVS",
+   "x": 93.0,
+   "y": 40.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    91.025,
+    38.255,
+    94.975,
+    41.745
+   ],
+   "bbox": [
+    91.045,
+    38.275,
+    94.955,
+    41.725
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "D4",
+   "lib": "LED_0805_2012Metric",
+   "value": "LED green 5 V on",
+   "x": 62.0,
+   "y": 27.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    60.275,
+    26.005,
+    63.725,
+    27.995
+   ],
+   "bbox": [
+    60.255,
+    25.98,
+    63.705,
+    28.02
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "F1",
+   "lib": "Fuse_1812_4532Metric",
+   "value": "PTC 1812L075/33 (0.75 A, 33 V)",
+   "x": 91.0,
+   "y": 8.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    88.005,
+    6.005,
+    93.995,
+    9.995
+   ],
+   "bbox": [
+    88.025,
+    6.025,
+    93.975,
+    9.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "H1",
+   "lib": "MountingHole_3.2mm_M3",
+   "value": "MountingHole_3.2mm_M3",
+   "x": 4.0,
+   "y": 4.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    0.508,
+    0.502,
+    7.495,
+    7.498
+   ],
+   "bbox": [
+    0.525,
+    0.525,
+    7.475,
+    7.475
+   ],
+   "models": []
+  },
+  {
+   "ref": "H2",
+   "lib": "MountingHole_3.2mm_M3",
+   "value": "MountingHole_3.2mm_M3",
+   "x": 116.0,
+   "y": 4.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    112.508,
+    0.502,
+    119.495,
+    7.498
+   ],
+   "bbox": [
+    112.525,
+    0.525,
+    119.475,
+    7.475
+   ],
+   "models": []
+  },
+  {
+   "ref": "H3",
+   "lib": "MountingHole_3.2mm_M3",
+   "value": "MountingHole_3.2mm_M3",
+   "x": 116.0,
+   "y": 96.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    112.508,
+    92.502,
+    119.495,
+    99.498
+   ],
+   "bbox": [
+    112.525,
+    92.525,
+    119.475,
+    99.475
+   ],
+   "models": []
+  },
+  {
+   "ref": "H4",
+   "lib": "MountingHole_3.2mm_M3",
+   "value": "MountingHole_3.2mm_M3",
+   "x": 4.0,
+   "y": 96.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    0.508,
+    92.502,
+    7.495,
+    99.498
+   ],
+   "bbox": [
+    0.525,
+    92.525,
+    7.475,
+    99.475
+   ],
+   "models": []
+  },
+  {
+   "ref": "J1",
+   "lib": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "value": "POWER IN 7-30 V: 1 +, 2 GND",
+   "x": 113.805,
+   "y": 18.545,
+   "rot": 90.0,
+   "side": "F",
+   "courtyard": [
+    108.05,
+    10.37,
+    118.95,
+    21.63
+   ],
+   "bbox": [
+    108.07,
+    10.39,
+    119.195,
+    21.61
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J10",
+   "lib": "PinHeader_1x04_P2.54mm_Vertical",
+   "value": "I2C: 3V3 GND SDA13 SCL14",
+   "x": 116.0,
+   "y": 40.19,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    114.185,
+    38.375,
+    117.815,
+    49.625
+   ],
+   "bbox": [
+    114.205,
+    38.395,
+    117.795,
+    49.605
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J11",
+   "lib": "PinHeader_1x05_P2.54mm_Vertical",
+   "value": "SPARE: 3V3 GND IO15 IO34 IO35",
+   "x": 116.0,
+   "y": 54.92,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    114.185,
+    53.105,
+    117.815,
+    66.895
+   ],
+   "bbox": [
+    114.205,
+    53.125,
+    117.795,
+    66.875
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J12",
+   "lib": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "value": "RS485 alt (JST-XH): 1 A, 2 B, 3 GND",
+   "x": 15.5,
+   "y": 79.475,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    12.505,
+    76.58,
+    23.495,
+    83.42
+   ],
+   "bbox": [
+    12.525,
+    76.6,
+    23.475,
+    83.4
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J13",
+   "lib": "PinHeader_1x02_P2.54mm_Vertical",
+   "value": "ST/SYREN bus dupont: 1 S1, 2 0V",
+   "x": 35.725,
+   "y": 85.5,
+   "rot": 90.0,
+   "side": "F",
+   "courtyard": [
+    33.91,
+    83.685,
+    40.09,
+    87.315
+   ],
+   "bbox": [
+    33.93,
+    83.705,
+    40.07,
+    87.295
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J14",
+   "lib": "PinHeader_1x02_P2.54mm_Vertical",
+   "value": "SYREN alone dupont: 1 S1, 2 0V",
+   "x": 50.725,
+   "y": 85.5,
+   "rot": 90.0,
+   "side": "F",
+   "courtyard": [
+    48.91,
+    83.685,
+    55.09,
+    87.315
+   ],
+   "bbox": [
+    48.93,
+    83.705,
+    55.07,
+    87.295
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J15",
+   "lib": "PinHeader_1x03_P2.54mm_Vertical",
+   "value": "HOVERBOARD dupont: 1 GND, 2 TX, 3 RX",
+   "x": 64.46,
+   "y": 85.5,
+   "rot": 90.0,
+   "side": "F",
+   "courtyard": [
+    62.645,
+    83.685,
+    71.355,
+    87.315
+   ],
+   "bbox": [
+    62.665,
+    83.705,
+    71.335,
+    87.295
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J16",
+   "lib": "PinHeader_1x02_P2.54mm_Vertical",
+   "value": "DOME MD dupont: 1 SER, 2 GND",
+   "x": 82.725,
+   "y": 85.5,
+   "rot": 90.0,
+   "side": "F",
+   "courtyard": [
+    80.91,
+    83.685,
+    87.09,
+    87.315
+   ],
+   "bbox": [
+    80.93,
+    83.705,
+    87.07,
+    87.295
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J17",
+   "lib": "PinHeader_1x02_P2.54mm_Vertical",
+   "value": "BODY MD dupont: 1 SER, 2 GND",
+   "x": 97.725,
+   "y": 85.5,
+   "rot": 90.0,
+   "side": "F",
+   "courtyard": [
+    95.91,
+    83.685,
+    102.09,
+    87.315
+   ],
+   "bbox": [
+    95.93,
+    83.705,
+    102.07,
+    87.295
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J18",
+   "lib": "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "value": "5 V OUT (max 0.5 A): 1 +5V, 2 GND",
+   "x": 113.805,
+   "y": 32.545,
+   "rot": 90.0,
+   "side": "F",
+   "courtyard": [
+    108.05,
+    24.37,
+    118.95,
+    35.63
+   ],
+   "bbox": [
+    108.07,
+    24.39,
+    119.195,
+    35.61
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J19",
+   "lib": "PinHeader_1x02_P2.54mm_Vertical",
+   "value": "5 V OUT dupont: 1 +5V, 2 GND",
+   "x": 104.0,
+   "y": 28.725,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    102.185,
+    26.91,
+    105.815,
+    33.09
+   ],
+   "bbox": [
+    102.205,
+    26.93,
+    105.795,
+    33.07
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J2",
+   "lib": "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
+   "value": "RS485 to ZLAC8015D: 1 A, 2 B, 3 GND",
+   "x": 23.085,
+   "y": 91.695,
+   "rot": 180.0,
+   "side": "F",
+   "courtyard": [
+    9.83,
+    86.55,
+    26.17,
+    97.45
+   ],
+   "bbox": [
+    9.85,
+    86.305,
+    26.15,
+    97.43
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J3",
+   "lib": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "value": "SABERTOOTH/SYREN S1 bus: 1 S1, 2 S1, 3 0V",
+   "x": 34.5,
+   "y": 93.475,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    31.505,
+    90.58,
+    42.495,
+    97.42
+   ],
+   "bbox": [
+    31.525,
+    90.6,
+    42.475,
+    97.4
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J4",
+   "lib": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "value": "SYREN alone: 1 S1, 2 0V",
+   "x": 50.75,
+   "y": 93.475,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    47.755,
+    90.58,
+    56.245,
+    97.42
+   ],
+   "bbox": [
+    47.775,
+    90.6,
+    56.225,
+    97.4
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J5",
+   "lib": "JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+   "value": "HOVERBOARD USART 3.3 V: 1 GND, 2 TX>board RX, 3 RX<board TX",
+   "x": 64.5,
+   "y": 93.475,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    61.505,
+    90.58,
+    72.495,
+    97.42
+   ],
+   "bbox": [
+    61.525,
+    90.6,
+    72.475,
+    97.4
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J6",
+   "lib": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "value": "DOME MARCDUINO: 1 SER, 2 GND",
+   "x": 82.75,
+   "y": 93.475,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    79.755,
+    90.58,
+    88.245,
+    97.42
+   ],
+   "bbox": [
+    79.775,
+    90.6,
+    88.225,
+    97.4
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J7",
+   "lib": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+   "value": "BODY MARCDUINO: 1 SER, 2 GND",
+   "x": 97.75,
+   "y": 93.475,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    94.755,
+    90.58,
+    103.245,
+    97.42
+   ],
+   "bbox": [
+    94.775,
+    90.6,
+    103.225,
+    97.4
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J8",
+   "lib": "PinHeader_1x04_P2.54mm_Vertical",
+   "value": "COIN LEDS: 1 LED1, 2 LED2, 3 LED3, 4 GND",
+   "x": 4.0,
+   "y": 81.69,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    2.185,
+    79.875,
+    5.815,
+    91.125
+   ],
+   "bbox": [
+    2.205,
+    79.895,
+    5.795,
+    91.105
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "J9",
+   "lib": "PinHeader_1x08_P2.54mm_Vertical",
+   "value": "USB HOST MINI: 3V3 GND SCK MISO MOSI SS INT VBUS5V",
+   "x": 4.0,
+   "y": 60.11,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    2.185,
+    58.295,
+    5.815,
+    79.705
+   ],
+   "bbox": [
+    2.205,
+    58.315,
+    5.795,
+    79.685
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x08_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "JP1",
+   "lib": "PinHeader_1x03_P2.54mm_Vertical",
+   "value": "MOTOR RX select: 1-2 RS485, 2-3 HOVERBOARD",
+   "x": 76.0,
+   "y": 54.46,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    74.185,
+    52.645,
+    77.815,
+    61.355
+   ],
+   "bbox": [
+    74.205,
+    52.665,
+    77.795,
+    61.335
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "JP2",
+   "lib": "PinHeader_1x02_P2.54mm_Vertical",
+   "value": "RS485 120R termination on/off",
+   "x": 93.0,
+   "y": 51.725,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    91.185,
+    49.91,
+    94.815,
+    56.09
+   ],
+   "bbox": [
+    91.205,
+    49.93,
+    94.795,
+    56.07
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R1",
+   "lib": "R_0805_2012Metric",
+   "value": "100R",
+   "x": 70.0,
+   "y": 35.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    68.275,
+    34.005,
+    71.725,
+    35.995
+   ],
+   "bbox": [
+    68.295,
+    34.025,
+    71.705,
+    35.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R10",
+   "lib": "R_0805_2012Metric",
+   "value": "330R",
+   "x": 30.0,
+   "y": 69.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    28.275,
+    68.005,
+    31.725,
+    69.995
+   ],
+   "bbox": [
+    28.295,
+    68.025,
+    31.705,
+    69.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R11",
+   "lib": "R_0805_2012Metric",
+   "value": "330R",
+   "x": 30.0,
+   "y": 72.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    28.275,
+    71.005,
+    31.725,
+    72.995
+   ],
+   "bbox": [
+    28.295,
+    71.025,
+    31.705,
+    72.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R12",
+   "lib": "R_0805_2012Metric",
+   "value": "1k",
+   "x": 57.0,
+   "y": 26.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    55.275,
+    25.005,
+    58.725,
+    26.995
+   ],
+   "bbox": [
+    55.295,
+    25.025,
+    58.705,
+    26.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R2",
+   "lib": "R_0805_2012Metric",
+   "value": "100R",
+   "x": 70.0,
+   "y": 38.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    68.275,
+    37.005,
+    71.725,
+    38.995
+   ],
+   "bbox": [
+    68.295,
+    37.025,
+    71.705,
+    38.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R3",
+   "lib": "R_0805_2012Metric",
+   "value": "100R",
+   "x": 70.0,
+   "y": 41.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    68.275,
+    40.005,
+    71.725,
+    41.995
+   ],
+   "bbox": [
+    68.295,
+    40.025,
+    71.705,
+    41.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R4",
+   "lib": "R_0805_2012Metric",
+   "value": "100R",
+   "x": 70.0,
+   "y": 44.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    68.275,
+    43.005,
+    71.725,
+    44.995
+   ],
+   "bbox": [
+    68.295,
+    43.025,
+    71.705,
+    44.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R5",
+   "lib": "R_0805_2012Metric",
+   "value": "100R",
+   "x": 69.0,
+   "y": 54.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    67.275,
+    53.005,
+    70.725,
+    54.995
+   ],
+   "bbox": [
+    67.295,
+    53.025,
+    70.705,
+    54.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R6",
+   "lib": "R_0805_2012Metric",
+   "value": "1k",
+   "x": 69.0,
+   "y": 58.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    67.275,
+    57.005,
+    70.725,
+    58.995
+   ],
+   "bbox": [
+    67.295,
+    57.025,
+    70.705,
+    58.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R7",
+   "lib": "R_0805_2012Metric",
+   "value": "120R",
+   "x": 93.0,
+   "y": 46.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    91.275,
+    45.005,
+    94.725,
+    46.995
+   ],
+   "bbox": [
+    91.295,
+    45.025,
+    94.705,
+    46.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R8",
+   "lib": "R_0805_2012Metric",
+   "value": "10k",
+   "x": 82.0,
+   "y": 50.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    80.275,
+    49.005,
+    83.725,
+    50.995
+   ],
+   "bbox": [
+    80.295,
+    49.025,
+    83.705,
+    50.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "R9",
+   "lib": "R_0805_2012Metric",
+   "value": "330R",
+   "x": 30.0,
+   "y": 66.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    28.275,
+    65.005,
+    31.725,
+    66.995
+   ],
+   "bbox": [
+    28.295,
+    65.025,
+    31.705,
+    66.975
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "U1",
+   "lib": "Converter_DCDC_TRACO_TSR-1_THT",
+   "value": "TRACO TSR 1-2450 (5 V 1 A, 6.5-36 V in)",
+   "x": 61.45,
+   "y": 10.8,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    57.855,
+    4.905,
+    70.145,
+    13.095
+   ],
+   "bbox": [
+    57.64,
+    4.925,
+    70.125,
+    13.31
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Converter_DCDC.3dshapes/Converter_DCDC_TRACO_TSR-1_THT.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "U2",
+   "lib": "DEVKIT38",
+   "value": "ESP32-DevKitC 38-pin (socketed)",
+   "x": 24.0,
+   "y": 28.5,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": null,
+   "bbox": [
+    9.69,
+    0.94,
+    38.31,
+    56.06
+   ],
+   "models": []
+  },
+  {
+   "ref": "U3",
+   "lib": "SOIC-14_3.9x8.7mm_P1.27mm",
+   "value": "74AHCT125 quad buffer, 3.3 V -> 5 V",
+   "x": 62.0,
+   "y": 40.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    58.255,
+    35.375,
+    65.745,
+    44.625
+   ],
+   "bbox": [
+    58.275,
+    35.24,
+    65.725,
+    44.605
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  },
+  {
+   "ref": "U4",
+   "lib": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "value": "MAX3485 RS485 transceiver 3.3 V",
+   "x": 82.0,
+   "y": 40.0,
+   "rot": 0.0,
+   "side": "F",
+   "courtyard": [
+    78.255,
+    37.255,
+    85.745,
+    42.745
+   ],
+   "bbox": [
+    78.275,
+    37.14,
+    85.725,
+    42.725
+   ],
+   "models": [
+    {
+     "path": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.step",
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "show": true
+    }
+   ]
+  }
+ ],
+ "tht_pads": [
+  {
+   "ref": "C1",
+   "pad": "1",
+   "x": 77.251,
+   "y": 12.0,
+   "drill": 0.8,
+   "size": 1.6
+  },
+  {
+   "ref": "C1",
+   "pad": "2",
+   "x": 80.751,
+   "y": 12.0,
+   "drill": 0.8,
+   "size": 1.6
+  },
+  {
+   "ref": "C4",
+   "pad": "1",
+   "x": 65.749,
+   "y": 21.0,
+   "drill": 0.8,
+   "size": 1.6
+  },
+  {
+   "ref": "C4",
+   "pad": "2",
+   "x": 68.249,
+   "y": 21.0,
+   "drill": 0.8,
+   "size": 1.6
+  },
+  {
+   "ref": "J1",
+   "pad": "1",
+   "x": 113.805,
+   "y": 18.545,
+   "drill": 1.3,
+   "size": 2.6
+  },
+  {
+   "ref": "J1",
+   "pad": "2",
+   "x": 113.805,
+   "y": 13.465,
+   "drill": 1.3,
+   "size": 2.6
+  },
+  {
+   "ref": "J10",
+   "pad": "1",
+   "x": 116.0,
+   "y": 40.19,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J10",
+   "pad": "2",
+   "x": 116.0,
+   "y": 42.73,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J10",
+   "pad": "3",
+   "x": 116.0,
+   "y": 45.27,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J10",
+   "pad": "4",
+   "x": 116.0,
+   "y": 47.81,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J11",
+   "pad": "1",
+   "x": 116.0,
+   "y": 54.92,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J11",
+   "pad": "2",
+   "x": 116.0,
+   "y": 57.46,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J11",
+   "pad": "3",
+   "x": 116.0,
+   "y": 60.0,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J11",
+   "pad": "4",
+   "x": 116.0,
+   "y": 62.54,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J11",
+   "pad": "5",
+   "x": 116.0,
+   "y": 65.08,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J12",
+   "pad": "1",
+   "x": 15.5,
+   "y": 79.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J12",
+   "pad": "2",
+   "x": 18.0,
+   "y": 79.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J12",
+   "pad": "3",
+   "x": 20.5,
+   "y": 79.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J13",
+   "pad": "1",
+   "x": 35.725,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J13",
+   "pad": "2",
+   "x": 38.265,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J14",
+   "pad": "1",
+   "x": 50.725,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J14",
+   "pad": "2",
+   "x": 53.265,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J15",
+   "pad": "1",
+   "x": 64.46,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J15",
+   "pad": "2",
+   "x": 67.0,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J15",
+   "pad": "3",
+   "x": 69.54,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J16",
+   "pad": "1",
+   "x": 82.725,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J16",
+   "pad": "2",
+   "x": 85.265,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J17",
+   "pad": "1",
+   "x": 97.725,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J17",
+   "pad": "2",
+   "x": 100.265,
+   "y": 85.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J18",
+   "pad": "1",
+   "x": 113.805,
+   "y": 32.545,
+   "drill": 1.3,
+   "size": 2.6
+  },
+  {
+   "ref": "J18",
+   "pad": "2",
+   "x": 113.805,
+   "y": 27.465,
+   "drill": 1.3,
+   "size": 2.6
+  },
+  {
+   "ref": "J19",
+   "pad": "1",
+   "x": 104.0,
+   "y": 28.725,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J19",
+   "pad": "2",
+   "x": 104.0,
+   "y": 31.265,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J2",
+   "pad": "1",
+   "x": 23.085,
+   "y": 91.695,
+   "drill": 1.3,
+   "size": 2.6
+  },
+  {
+   "ref": "J2",
+   "pad": "2",
+   "x": 18.005,
+   "y": 91.695,
+   "drill": 1.3,
+   "size": 2.6
+  },
+  {
+   "ref": "J2",
+   "pad": "3",
+   "x": 12.925,
+   "y": 91.695,
+   "drill": 1.3,
+   "size": 2.6
+  },
+  {
+   "ref": "J3",
+   "pad": "1",
+   "x": 34.5,
+   "y": 93.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J3",
+   "pad": "2",
+   "x": 37.0,
+   "y": 93.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J3",
+   "pad": "3",
+   "x": 39.5,
+   "y": 93.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J4",
+   "pad": "1",
+   "x": 50.75,
+   "y": 93.475,
+   "drill": 1.0,
+   "size": 2.0
+  },
+  {
+   "ref": "J4",
+   "pad": "2",
+   "x": 53.25,
+   "y": 93.475,
+   "drill": 1.0,
+   "size": 2.0
+  },
+  {
+   "ref": "J5",
+   "pad": "1",
+   "x": 64.5,
+   "y": 93.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J5",
+   "pad": "2",
+   "x": 67.0,
+   "y": 93.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J5",
+   "pad": "3",
+   "x": 69.5,
+   "y": 93.475,
+   "drill": 0.95,
+   "size": 1.95
+  },
+  {
+   "ref": "J6",
+   "pad": "1",
+   "x": 82.75,
+   "y": 93.475,
+   "drill": 1.0,
+   "size": 2.0
+  },
+  {
+   "ref": "J6",
+   "pad": "2",
+   "x": 85.25,
+   "y": 93.475,
+   "drill": 1.0,
+   "size": 2.0
+  },
+  {
+   "ref": "J7",
+   "pad": "1",
+   "x": 97.75,
+   "y": 93.475,
+   "drill": 1.0,
+   "size": 2.0
+  },
+  {
+   "ref": "J7",
+   "pad": "2",
+   "x": 100.25,
+   "y": 93.475,
+   "drill": 1.0,
+   "size": 2.0
+  },
+  {
+   "ref": "J8",
+   "pad": "1",
+   "x": 4.0,
+   "y": 81.69,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J8",
+   "pad": "2",
+   "x": 4.0,
+   "y": 84.23,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J8",
+   "pad": "3",
+   "x": 4.0,
+   "y": 86.77,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J8",
+   "pad": "4",
+   "x": 4.0,
+   "y": 89.31,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "1",
+   "x": 4.0,
+   "y": 60.11,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "2",
+   "x": 4.0,
+   "y": 62.65,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "3",
+   "x": 4.0,
+   "y": 65.19,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "4",
+   "x": 4.0,
+   "y": 67.73,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "5",
+   "x": 4.0,
+   "y": 70.27,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "6",
+   "x": 4.0,
+   "y": 72.81,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "7",
+   "x": 4.0,
+   "y": 75.35,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "J9",
+   "pad": "8",
+   "x": 4.0,
+   "y": 77.89,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "JP1",
+   "pad": "1",
+   "x": 76.0,
+   "y": 54.46,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "JP1",
+   "pad": "2",
+   "x": 76.0,
+   "y": 57.0,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "JP1",
+   "pad": "3",
+   "x": 76.0,
+   "y": 59.54,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "JP2",
+   "pad": "1",
+   "x": 93.0,
+   "y": 51.725,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "JP2",
+   "pad": "2",
+   "x": 93.0,
+   "y": 54.265,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U1",
+   "pad": "1",
+   "x": 61.45,
+   "y": 10.8,
+   "drill": 1.0,
+   "size": 2.5
+  },
+  {
+   "ref": "U1",
+   "pad": "2",
+   "x": 63.99,
+   "y": 10.8,
+   "drill": 1.0,
+   "size": 2.5
+  },
+  {
+   "ref": "U1",
+   "pad": "3",
+   "x": 66.53,
+   "y": 10.8,
+   "drill": 1.0,
+   "size": 2.5
+  },
+  {
+   "ref": "U2",
+   "pad": "3V3",
+   "x": 11.3,
+   "y": 5.64,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "5V",
+   "x": 11.3,
+   "y": 51.36,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "CLK",
+   "x": 36.7,
+   "y": 51.36,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "CMD",
+   "x": 11.3,
+   "y": 48.82,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "EN",
+   "x": 11.3,
+   "y": 8.18,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "GND1",
+   "x": 11.3,
+   "y": 38.66,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "GND2",
+   "x": 36.7,
+   "y": 5.64,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "GND3",
+   "x": 36.7,
+   "y": 20.88,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO0",
+   "x": 36.7,
+   "y": 38.66,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO2",
+   "x": 36.7,
+   "y": 41.2,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO4",
+   "x": 36.7,
+   "y": 36.12,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO5",
+   "x": 36.7,
+   "y": 28.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO12",
+   "x": 11.3,
+   "y": 36.12,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO13",
+   "x": 11.3,
+   "y": 41.2,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO14",
+   "x": 11.3,
+   "y": 33.58,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO15",
+   "x": 36.7,
+   "y": 43.74,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO16",
+   "x": 36.7,
+   "y": 33.58,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO17",
+   "x": 36.7,
+   "y": 31.04,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO18",
+   "x": 36.7,
+   "y": 25.96,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO19",
+   "x": 36.7,
+   "y": 23.42,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO21",
+   "x": 36.7,
+   "y": 18.34,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO22",
+   "x": 36.7,
+   "y": 10.72,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO23",
+   "x": 36.7,
+   "y": 8.18,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO25",
+   "x": 11.3,
+   "y": 25.96,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO26",
+   "x": 11.3,
+   "y": 28.5,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO27",
+   "x": 11.3,
+   "y": 31.04,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO32",
+   "x": 11.3,
+   "y": 20.88,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO33",
+   "x": 11.3,
+   "y": 23.42,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO34",
+   "x": 11.3,
+   "y": 15.8,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO35",
+   "x": 11.3,
+   "y": 18.34,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO36",
+   "x": 11.3,
+   "y": 10.72,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "IO39",
+   "x": 11.3,
+   "y": 13.26,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "RX0",
+   "x": 36.7,
+   "y": 15.8,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "SD0",
+   "x": 36.7,
+   "y": 48.82,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "SD1",
+   "x": 36.7,
+   "y": 46.28,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "SD2",
+   "x": 11.3,
+   "y": 43.74,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "SD3",
+   "x": 11.3,
+   "y": 46.28,
+   "drill": 1.0,
+   "size": 1.7
+  },
+  {
+   "ref": "U2",
+   "pad": "TX0",
+   "x": 36.7,
+   "y": 13.26,
+   "drill": 1.0,
+   "size": 1.7
+  }
+ ]
+}
