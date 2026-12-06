@@ -10,6 +10,20 @@ This is SHADOW ported to the ESP32, in two variants that share the same drive an
 board, its pin map and connectors, a wiring diagram for each drive option, the BOM, JLCPCB ordering (assembled or bare),
 assembly, power-up tests, firmware and bring-up. Open it in a browser.
 
+| Folder | What's in it |
+|---|---|
+| [hardware/assembly](hardware/assembly/README.md) | Step-by-step board maps, `assembly_checklist.html` (tick boxes for 10 boards), a Digi-Key cart CSV for the hand-soldered parts, the soldering order and bring-up |
+| [hardware/selftest](hardware/selftest/CarrierSelfTest/CarrierSelfTest.ino) | `CarrierSelfTest` firmware: a serial menu that tests the 5 V outputs, coin LEDs, UART loopback, RS485 and I2C, with a PASS/FAIL summary |
+| [hardware/harness](hardware/harness/README.md) | WireViz drawings for every cable, overview drawings for each drive option, cut list and printable cable labels |
+| [hardware/tray](hardware/tray/README.md) | A printable mounting tray (CadQuery) with insert standoffs, cable comb and mounting slots |
+| [docs/SETTINGS.md](docs/SETTINGS.md) | Every runtime setting and the button → MarcDuino map |
+
+**Power input:** J1 takes 7–30 V. The input TVS conducts above 33 V, so do not feed it from a 36 V hoverboard pack or a
+48 V pack; use a 24 V pack or a separate step-down converter.
+
+**Board v1 notes:** J1 and J18 have + on the lower screw (the "+" silkscreen sits beside GND). J2's wire openings face
+into the board, so wire J2 before plugging J12, or use J12. The ESP32's USB plug runs toward J2: use an up-angled cable.
+
 ## Choosing the drive hardware
 
 Set this in `Config.h`: exactly one foot drive and one dome drive. The build stops with an error otherwise.
