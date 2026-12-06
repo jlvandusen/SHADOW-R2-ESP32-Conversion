@@ -25,8 +25,7 @@ fine. Prices are rough single-quantity figures from December 2026.
 | F1 | PTC resettable fuse, 0.75 A hold, 33 V | SMD1812P075TF/33 (JLC C20997), or Littelfuse 1812L075/33MR | 1812 | 1 | $0.10 | JLC assembles it. [Digi-Key](https://www.digikey.com/en/products/result?keywords=1812L075%2F33MR) |
 | C1 | 100 µF 50 V electrolytic | Panasonic EEU-FR1H101 | Radial 8 mm, 3.5 mm pitch | 1 | $0.50 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=EEU-FR1H101) |
 | C4 | 100 µF 16 V electrolytic | Panasonic EEU-FR1C101 | Radial 6.3 mm, 2.5 mm pitch | 1 | $0.40 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=EEU-FR1C101) |
-| C2 | 10 µF 50 V X7R | any | 1206 | 1 | $0.30 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=10uF%2050V%20X7R%201206) |
-| C3 | 10 µF 16 V X7R | any | 1206 | 1 | $0.15 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=10uF%2016V%20X7R%201206) |
+| C2, C3 | 10 µF 50 V X5R (one part for both) | Samsung CL31A106KBHNNNE (JLC Basic C13585) | 1206 | 2 | $0.05 | JLC assembles it. [Digi-Key](https://www.digikey.com/en/products/result?keywords=CL31A106KBHNNNE) |
 | C5, C6 | 100 nF 50 V X7R | any | 0805 | 2 | $0.05 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=100nF%2050V%20X7R%200805) |
 | R1–R5 | 100 Ω | any | 0805 | 5 | $0.02 | [Digi-Key](https://www.digikey.com/en/products/result?keywords=100%20ohm%200805) |
 | R6, R12 | 1 kΩ | any | 0805 | 2 | $0.02 | |

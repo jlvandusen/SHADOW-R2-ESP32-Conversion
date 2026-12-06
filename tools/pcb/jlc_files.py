@@ -28,7 +28,12 @@ CLI = Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 MPN = {
     "74AHCT125": "74AHCT125D", "MAX3485": "SP3485EN-L/TR", "SM712": "SM712-02HTG",
     "D_SMA": "SS34", "D_SMB": "SMBJ33A", "FUSE": "SMD1812P075TF/33",
+    # C2 (input, 50 V needed) and C3 (5 V) share one part: Samsung 10uF 50V X5R 1206, JLC Basic C13585
+    "C1206": "CL31A106KBHNNNE",
 }
+# Rotation corrections from JLC's placement preview (2026-12-05 order), added to KiCad's angle. JLC counts
+# counter-clockwise like KiCad, so "one turn to the right" (clockwise) is -90.
+ROT_FIX = {"U3": -90, "U4": -90, "D3": 180}
 THT = {"ESP32_DEVKITC_38", "TSR1", "CPOL8", "CPOL6", "TB2", "TB3", "XH2", "XH3", "HDR2", "HDR3", "HDR4", "HDR5", "HDR8",
        # JLC had no 0805 green LED in stock (2026-12-05): D4 is hand-soldered
        "LED"}
@@ -57,7 +62,7 @@ LCSC = {
     "100ohm 1% 0805": "C17408", "1kohm 1% 0805": "C17513", "120ohm 1% 0805": "C17437",
     "10kohm 1% 0805": "C17414", "330ohm 1% 0805": "C17630", "100nF 50V X7R 0805": "C49678",
     # matched and chosen on JLC's BOM page, 2026-12-05. C13585 is X5R 50V; fine for both 10uF parts.
-    "10uF 50V X7R 1206": "C13585", "10uF 16V X7R 1206": "C13585", "SS34": "C8678", "SMBJ33A": "C3019965",
+    "CL31A106KBHNNNE": "C13585", "SS34": "C8678", "SMBJ33A": "C3019965",
     "SM712-02HTG": "C5449363", "74AHCT125D": "C155176", "SMD1812P075TF/33": "C20997",
 }
 
@@ -91,7 +96,7 @@ def main(argv):
             if r["Ref"] in placed:
                 # KiCad y is down, JLC wants the board's y up: kicad-cli pos export already uses y up
                 w.writerow([r["Ref"], f'{float(r["PosX"]):.3f}mm', f'{float(r["PosY"]):.3f}mm',
-                            "Top" if r["Side"] == "top" else "Bottom", f'{float(r["Rot"]):.0f}'])
+                            "Top" if r["Side"] == "top" else "Bottom", f'{(float(r["Rot"]) + ROT_FIX.get(r["Ref"], 0)) % 360:.0f}'])
     print(f"BOM lines {len(groups)}, placed parts {len(placed)} -> {OUT}")
 
 
